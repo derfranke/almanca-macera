@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>Almanca Macera — Fiiller & Sıfatlar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FF6A3D" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Almanca Macera" />
+<style>
+  :root{
+    --bg:#FBF7F1; --card:#FFFFFF; --ink:#1C2138; --muted:#6E7186; --line:#ECE4D8;
+    --brand:#FF6A3D; --brand-ink:#C8360F; --gold:#F5A623; --green:#17A673; --red:#E23D3D;
+    --blue:#3D8BFF; --blue-ink:#1E5FC2; --pink:#E23D8D; --pink-ink:#B01C68;
+    --brand-soft:#FFEDE4; --green-soft:#DFF3EB; --red-soft:#FBE3E3; --blue-soft:#E3EEFF; --pink-soft:#FBE3EF;
+    --shadow:0 10px 30px rgba(28,33,56,.10); --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12142A; --card:#1D2140; --ink:#F1F2F8; --muted:#9BA0C2; --line:#2C305C;
+      --brand:#FF7A50; --brand-ink:#FFB59B; --gold:#FBBF3E; --green:#2CC58C; --red:#F16565;
+      --blue:#5FA0FF; --blue-ink:#A9CCFF; --pink:#F06BB0; --pink-ink:#FFB3DA;
+      --brand-soft:#35223A; --green-soft:#16352E; --red-soft:#3A2233; --blue-soft:#1B2547; --pink-soft:#3A2233;
+      --shadow:0 12px 34px rgba(0,0,0,.45); }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent;}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;padding:16px 16px 40px;}
+  .muted{color:var(--muted);}
+  .hidden{display:none !important;}
+
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .logo{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow);}
+  .top h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.02em;}
+  .top p{margin:0;font-size:12px;}
+
+  /* Tages-Ring / Zeit */
+  .timecard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:14px;}
+  .ring{--p:0;width:64px;height:64px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--green) calc(var(--p)*1%), var(--line) 0);
+    display:grid;place-items:center;}
+  .ring > span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;
+    font-weight:800;font-size:15px;}
+  .timecard .info{flex:1;}
+  .timecard .info b{font-size:16px;}
+  .week{display:flex;gap:4px;margin-top:8px;}
+  .week .d{flex:1;text-align:center;font-size:10px;color:var(--muted);}
+  .week .bar{height:26px;border-radius:6px;background:var(--line);position:relative;overflow:hidden;margin-bottom:3px;}
+  .week .bar>i{position:absolute;bottom:0;left:0;right:0;background:var(--green);}
+  .week .bar.today{outline:2px solid var(--brand);}
+
+  .section-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 2px 10px;}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .mbtn{text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 14px;box-shadow:var(--shadow);color:inherit;display:flex;flex-direction:column;gap:6px;
+    transition:transform .12s ease;font:inherit;}
+  .mbtn:active{transform:scale(.97);}
+  .mbtn .emo{font-size:30px;}
+  .mbtn .name{font-weight:800;font-size:16px;}
+  .mbtn .sub{font-size:12px;color:var(--muted);}
+  .mbtn.wide{grid-column:1 / -1;}
+
+  .btn{font:inherit;font-weight:800;border:none;border-radius:16px;padding:15px 18px;cursor:pointer;width:100%;transition:transform .1s ease;}
+  .btn:active{transform:translateY(1px) scale(.99);}
+  .btn.primary{background:var(--brand);color:#fff;box-shadow:0 6px 0 var(--brand-ink);}
+  .btn.primary:active{box-shadow:0 3px 0 var(--brand-ink);transform:translateY(3px);}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+  .btn.green{background:var(--green);color:#fff;box-shadow:0 6px 0 #0d6b4a;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .back{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;padding:6px 0;margin-bottom:6px;display:inline-flex;gap:6px;align-items:center;}
+
+  /* Lernkarte */
+  .progress-dots{display:flex;gap:5px;justify-content:center;margin:2px 0 14px;flex-wrap:wrap;}
+  .progress-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);}
+  .progress-dots i.on{background:var(--brand);}
+  .learncard{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+    padding:24px 18px;text-align:center;margin:4px 0 14px;display:flex;flex-direction:column;gap:6px;align-items:center;}
+  .learncard .emo{font-size:44px;}
+  .learncard .de{font-size:30px;font-weight:800;letter-spacing:-.02em;}
+  .learncard .oku{font-size:15px;color:var(--brand-ink);font-weight:700;background:var(--brand-soft);padding:2px 10px;border-radius:99px;}
+  .learncard .tr{font-size:19px;color:var(--muted);font-weight:700;}
+  .sentbox{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 12px;margin-top:8px;text-align:left;display:flex;flex-direction:column;gap:4px;}
+  .sentbox .sde{font-size:18px;font-weight:800;}
+  .sentbox .soku{font-size:14px;color:var(--brand-ink);font-weight:700;}
+  .sentbox .str{font-size:14px;color:var(--muted);}
+  .conj{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+  .conj span{font-size:13px;font-weight:800;background:var(--blue-soft);color:var(--blue-ink);border-radius:99px;padding:4px 10px;}
+  .speakrow{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+  .speak{border:none;cursor:pointer;background:var(--brand-soft);color:var(--brand-ink);font-weight:800;font-size:14px;border-radius:99px;padding:10px 14px;}
+  .speak.big{width:60px;height:60px;border-radius:50%;font-size:26px;padding:0;}
+  .speak:active{transform:scale(.93);}
+
+  /* Quiz / Übung */
+  .qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;}
+  .qbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;flex:1;}
+  .qbar>i{display:block;height:100%;background:var(--green);transition:width .3s ease;width:0;}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px 16px;text-align:center;margin-bottom:14px;}
+  .qkind{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+  .qword{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px;}
+  .qword.sm{font-size:22px;}
+  .options{display:grid;gap:10px;}
+  .opt{font:inherit;font-weight:700;font-size:17px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px;cursor:pointer;color:var(--ink);transition:transform .1s ease;}
+  .opt:active{transform:scale(.98);}
+  .opt.correct{background:var(--green-soft);border-color:var(--green);color:var(--green);}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);}
+  .opt:disabled{cursor:default;}
+  .opt.art-der{}
+  .toast{text-align:center;font-weight:800;margin-top:12px;min-height:22px;}
+  .toast.good{color:var(--green);}
+  .toast.bad{color:var(--red);}
+
+  /* Artikel-Farben */
+  .artlegend{display:flex;gap:8px;justify-content:center;margin-bottom:12px;font-size:12px;font-weight:800;}
+  .artlegend span{border-radius:99px;padding:4px 10px;}
+  .a-der{background:var(--blue-soft);color:var(--blue-ink);}
+  .a-die{background:var(--red-soft);color:var(--red);}
+  .a-das{background:var(--green-soft);color:var(--green);}
+
+  /* Reading */
+  .readtext{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-bottom:12px;}
+  .readtext .s{display:block;font-size:19px;font-weight:700;margin:6px 0;cursor:pointer;padding:6px 8px;border-radius:10px;}
+  .readtext .s:active{background:var(--brand-soft);}
+  .readtext .s .tr{display:block;font-size:13px;color:var(--muted);font-weight:600;}
+
+  .celebrate{text-align:center;padding:20px;}
+  .celebrate .big{font-size:56px;}
+  .toolbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px;}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+ *  ALMANCA MACERA — Fiiller, Sıfatlar, Zamirler, der/die/das + Okuma
+ *  Türk çocukları için Almanca. Dinle → tekrar et → tekrar et.
+ * ======================================================================= */
+
+/* ---------- VERİ: FİİLLER (Verben) ------------------------------------ */
+/* de=Almanca, ok=okunuşu, tr=anlamı, sd=cümle(Almanca), so=cümle okunuşu,
+   st=cümle anlamı, ich/du/er = çekim */
+const VERBS = [
+  {de:"sein",emo:"⭐",ok:"zayn",tr:"olmak",sd:"Ich bin müde.",so:"iş bin müüde",st:"Yorgunum.",c:{ich:"bin",du:"bist",er:"ist",wir:"sind",ihr:"seid",sie:"sind"}},
+  {de:"haben",emo:"🤲",ok:"haaben",tr:"sahip olmak (var)",sd:"Ich habe einen Hund.",so:"iş haabe aynen hunt",st:"Bir köpeğim var.",c:{ich:"habe",du:"hast",er:"hat",wir:"haben",ihr:"habt",sie:"haben"}},
+  {de:"gehen",emo:"🚶",ok:"geen",tr:"gitmek (yürüyerek)",sd:"Ich gehe in die Schule.",so:"iş gee-e in di şuule",st:"Okula gidiyorum.",c:{ich:"gehe",du:"gehst",er:"geht",wir:"gehen",ihr:"geht",sie:"gehen"}},
+  {de:"kommen",emo:"👋",ok:"komen",tr:"gelmek",sd:"Ich komme nach Hause.",so:"iş kome nah hauze",st:"Eve geliyorum.",c:{ich:"komme",du:"kommst",er:"kommt",wir:"kommen",ihr:"kommt",sie:"kommen"}},
+  {de:"machen",emo:"🛠️",ok:"mahen",tr:"yapmak",sd:"Ich mache meine Hausaufgaben.",so:"iş mahe mayne hausaufgaaben",st:"Ödevimi yapıyorum.",c:{ich:"mache",du:"machst",er:"macht",wir:"machen",ihr:"macht",sie:"machen"}},
+  {de:"essen",emo:"🍎",ok:"esen",tr:"yemek yemek",sd:"Ich esse einen Apfel.",so:"iş ese aynen apfel",st:"Bir elma yiyorum.",c:{ich:"esse",du:"isst",er:"isst",wir:"essen",ihr:"esst",sie:"essen"}},
+  {de:"trinken",emo:"🥤",ok:"trinken",tr:"içmek",sd:"Ich trinke Wasser.",so:"iş trinke vasa",st:"Su içiyorum.",c:{ich:"trinke",du:"trinkst",er:"trinkt",wir:"trinken",ihr:"trinkt",sie:"trinken"}},
+  {de:"spielen",emo:"⚽",ok:"şpiilen",tr:"oynamak",sd:"Ich spiele Fußball.",so:"iş şpiile fusbal",st:"Futbol oynuyorum.",c:{ich:"spiele",du:"spielst",er:"spielt",wir:"spielen",ihr:"spielt",sie:"spielen"}},
+  {de:"lernen",emo:"📚",ok:"lernen",tr:"öğrenmek",sd:"Ich lerne Deutsch.",so:"iş lerne doyç",st:"Almanca öğreniyorum.",c:{ich:"lerne",du:"lernst",er:"lernt",wir:"lernen",ihr:"lernt",sie:"lernen"}},
+  {de:"lesen",emo:"📖",ok:"leezen",tr:"okumak",sd:"Ich lese ein Buch.",so:"iş leeze ayn buh",st:"Bir kitap okuyorum.",c:{ich:"lese",du:"liest",er:"liest",wir:"lesen",ihr:"lest",sie:"lesen"}},
+  {de:"schreiben",emo:"✏️",ok:"şraayben",tr:"yazmak",sd:"Ich schreibe einen Brief.",so:"iş şraaybe aynen briif",st:"Bir mektup yazıyorum.",c:{ich:"schreibe",du:"schreibst",er:"schreibt",wir:"schreiben",ihr:"schreibt",sie:"schreiben"}},
+  {de:"sprechen",emo:"💬",ok:"şpreşen",tr:"konuşmak",sd:"Ich spreche Türkisch.",so:"iş şpreşe türkiş",st:"Türkçe konuşuyorum.",c:{ich:"spreche",du:"sprichst",er:"spricht",wir:"sprechen",ihr:"sprecht",sie:"sprechen"}},
+  {de:"hören",emo:"👂",ok:"höören",tr:"duymak / dinlemek",sd:"Ich höre Musik.",so:"iş hööre muzik",st:"Müzik dinliyorum.",c:{ich:"höre",du:"hörst",er:"hört",wir:"hören",ihr:"hört",sie:"hören"}},
+  {de:"sehen",emo:"👀",ok:"zeeen",tr:"görmek",sd:"Ich sehe einen Vogel.",so:"iş zee-e aynen foogel",st:"Bir kuş görüyorum.",c:{ich:"sehe",du:"siehst",er:"sieht",wir:"sehen",ihr:"seht",sie:"sehen"}},
+  {de:"laufen",emo:"🏃",ok:"laufen",tr:"koşmak",sd:"Ich laufe schnell.",so:"iş laufe şnel",st:"Hızlı koşuyorum.",c:{ich:"laufe",du:"läufst",er:"läuft",wir:"laufen",ihr:"lauft",sie:"laufen"}},
+  {de:"schlafen",emo:"😴",ok:"şlaafen",tr:"uyumak",sd:"Ich schlafe im Bett.",so:"iş şlaafe im bet",st:"Yatakta uyuyorum.",c:{ich:"schlafe",du:"schläfst",er:"schläft",wir:"schlafen",ihr:"schlaft",sie:"schlafen"}},
+  {de:"wohnen",emo:"🏠",ok:"voonen",tr:"oturmak / yaşamak",sd:"Ich wohne in Berlin.",so:"iş voone in berliin",st:"Berlin'de oturuyorum.",c:{ich:"wohne",du:"wohnst",er:"wohnt",wir:"wohnen",ihr:"wohnt",sie:"wohnen"}},
+  {de:"arbeiten",emo:"💼",ok:"arbayten",tr:"çalışmak",sd:"Mein Vater arbeitet viel.",so:"mayn faata arbaytet fiil",st:"Babam çok çalışıyor.",c:{ich:"arbeite",du:"arbeitest",er:"arbeitet",wir:"arbeiten",ihr:"arbeitet",sie:"arbeiten"}},
+  {de:"kaufen",emo:"🛒",ok:"kaufen",tr:"satın almak",sd:"Ich kaufe Brot.",so:"iş kaufe broot",st:"Ekmek alıyorum.",c:{ich:"kaufe",du:"kaufst",er:"kauft",wir:"kaufen",ihr:"kauft",sie:"kaufen"}},
+  {de:"kochen",emo:"🍳",ok:"kohen",tr:"yemek pişirmek",sd:"Meine Mutter kocht Suppe.",so:"mayne muta koht zupe",st:"Annem çorba pişiriyor.",c:{ich:"koche",du:"kochst",er:"kocht",wir:"kochen",ihr:"kocht",sie:"kochen"}},
+  {de:"fahren",emo:"🚌",ok:"faaren",tr:"(araçla) gitmek",sd:"Ich fahre mit dem Bus.",so:"iş faare mit dem bus",st:"Otobüsle gidiyorum.",c:{ich:"fahre",du:"fährst",er:"fährt",wir:"fahren",ihr:"fahrt",sie:"fahren"}},
+  {de:"schwimmen",emo:"🏊",ok:"şvimen",tr:"yüzmek",sd:"Ich schwimme im Meer.",so:"iş şvime im meea",st:"Denizde yüzüyorum.",c:{ich:"schwimme",du:"schwimmst",er:"schwimmt",wir:"schwimmen",ihr:"schwimmt",sie:"schwimmen"}},
+  {de:"singen",emo:"🎤",ok:"zingen",tr:"şarkı söylemek",sd:"Ich singe ein Lied.",so:"iş zinge ayn liit",st:"Bir şarkı söylüyorum.",c:{ich:"singe",du:"singst",er:"singt",wir:"singen",ihr:"singt",sie:"singen"}},
+  {de:"tanzen",emo:"💃",ok:"tantsen",tr:"dans etmek",sd:"Ich tanze gern.",so:"iş tantse gern",st:"Dans etmeyi severim.",c:{ich:"tanze",du:"tanzt",er:"tanzt",wir:"tanzen",ihr:"tanzt",sie:"tanzen"}},
+  {de:"malen",emo:"🎨",ok:"maalen",tr:"resim yapmak",sd:"Ich male ein Bild.",so:"iş maale ayn bilt",st:"Bir resim yapıyorum.",c:{ich:"male",du:"malst",er:"malt",wir:"malen",ihr:"malt",sie:"malen"}},
+  {de:"helfen",emo:"🤝",ok:"helfen",tr:"yardım etmek",sd:"Ich helfe meiner Mama.",so:"iş helfe mayna mama",st:"Anneme yardım ediyorum.",c:{ich:"helfe",du:"hilfst",er:"hilft",wir:"helfen",ihr:"helft",sie:"helfen"}},
+  {de:"geben",emo:"🎁",ok:"geeben",tr:"vermek",sd:"Ich gebe dir das Buch.",so:"iş geebe diir das buh",st:"Sana kitabı veriyorum.",c:{ich:"gebe",du:"gibst",er:"gibt",wir:"geben",ihr:"gebt",sie:"geben"}},
+  {de:"nehmen",emo:"✋",ok:"neemen",tr:"almak",sd:"Ich nehme einen Apfel.",so:"iş neeme aynen apfel",st:"Bir elma alıyorum.",c:{ich:"nehme",du:"nimmst",er:"nimmt",wir:"nehmen",ihr:"nehmt",sie:"nehmen"}},
+  {de:"finden",emo:"🔎",ok:"finden",tr:"bulmak",sd:"Ich finde meinen Stift.",so:"iş finde maynen ştift",st:"Kalemimi buluyorum.",c:{ich:"finde",du:"findest",er:"findet",wir:"finden",ihr:"findet",sie:"finden"}},
+  {de:"suchen",emo:"🕵️",ok:"zuuhen",tr:"aramak",sd:"Ich suche meine Katze.",so:"iş zuuhe mayne katse",st:"Kedimi arıyorum.",c:{ich:"suche",du:"suchst",er:"sucht",wir:"suchen",ihr:"sucht",sie:"suchen"}},
+  {de:"öffnen",emo:"🚪",ok:"öfnen",tr:"açmak",sd:"Ich öffne die Tür.",so:"iş öfne di tüür",st:"Kapıyı açıyorum.",c:{ich:"öffne",du:"öffnest",er:"öffnet",wir:"öffnen",ihr:"öffnet",sie:"öffnen"}},
+  {de:"schließen",emo:"🔒",ok:"şliisen",tr:"kapatmak",sd:"Ich schließe das Fenster.",so:"iş şliise das fensta",st:"Pencereyi kapatıyorum.",c:{ich:"schließe",du:"schließt",er:"schließt",wir:"schließen",ihr:"schließt",sie:"schließen"}},
+  {de:"fragen",emo:"❓",ok:"fraagen",tr:"sormak",sd:"Ich frage den Lehrer.",so:"iş fraage den leera",st:"Öğretmene soruyorum.",c:{ich:"frage",du:"fragst",er:"fragt",wir:"fragen",ihr:"fragt",sie:"fragen"}},
+  {de:"antworten",emo:"🗣️",ok:"antvorten",tr:"cevap vermek",sd:"Ich antworte richtig.",so:"iş antvorte rihtiş",st:"Doğru cevap veriyorum.",c:{ich:"antworte",du:"antwortest",er:"antwortet",wir:"antworten",ihr:"antwortet",sie:"antworten"}},
+  {de:"verstehen",emo:"💡",ok:"ferşteen",tr:"anlamak",sd:"Ich verstehe die Frage.",so:"iş ferştee-e di fraage",st:"Soruyu anlıyorum.",c:{ich:"verstehe",du:"verstehst",er:"versteht",wir:"verstehen",ihr:"versteht",sie:"verstehen"}},
+  {de:"wissen",emo:"🧠",ok:"visen",tr:"bilmek",sd:"Ich weiß die Antwort.",so:"iş vays di antvort",st:"Cevabı biliyorum.",c:{ich:"weiß",du:"weißt",er:"weiß",wir:"wissen",ihr:"wisst",sie:"wissen"}},
+  {de:"denken",emo:"🤔",ok:"denken",tr:"düşünmek",sd:"Ich denke an dich.",so:"iş denke an diş",st:"Seni düşünüyorum.",c:{ich:"denke",du:"denkst",er:"denkt",wir:"denken",ihr:"denkt",sie:"denken"}},
+  {de:"lieben",emo:"❤️",ok:"liiben",tr:"sevmek",sd:"Ich liebe meine Familie.",so:"iş liibe mayne familye",st:"Ailemi seviyorum.",c:{ich:"liebe",du:"liebst",er:"liebt",wir:"lieben",ihr:"liebt",sie:"lieben"}},
+  {de:"mögen",emo:"😋",ok:"möögen",tr:"hoşlanmak / sevmek",sd:"Ich mag Schokolade.",so:"iş maag şokolaade",st:"Çikolatayı severim.",c:{ich:"mag",du:"magst",er:"mag",wir:"mögen",ihr:"mögt",sie:"mögen"}},
+  {de:"wollen",emo:"🙋",ok:"volen",tr:"istemek",sd:"Ich will spielen.",so:"iş vil şpiilen",st:"Oynamak istiyorum.",c:{ich:"will",du:"willst",er:"will",wir:"wollen",ihr:"wollt",sie:"wollen"}},
+  {de:"können",emo:"💪",ok:"könen",tr:"yapabilmek",sd:"Ich kann schwimmen.",so:"iş kan şvimen",st:"Yüzebilirim.",c:{ich:"kann",du:"kannst",er:"kann",wir:"können",ihr:"könnt",sie:"können"}},
+  {de:"müssen",emo:"⏰",ok:"müsen",tr:"zorunda olmak",sd:"Ich muss lernen.",so:"iş mus lernen",st:"Ders çalışmalıyım.",c:{ich:"muss",du:"musst",er:"muss",wir:"müssen",ihr:"müsst",sie:"müssen"}},
+  {de:"dürfen",emo:"✅",ok:"dürfen",tr:"izinli olmak",sd:"Ich darf fernsehen.",so:"iş darf fernzeeen",st:"Televizyon izleyebilirim.",c:{ich:"darf",du:"darfst",er:"darf",wir:"dürfen",ihr:"dürft",sie:"dürfen"}},
+  {de:"brauchen",emo:"🆘",ok:"brauhen",tr:"ihtiyaç duymak",sd:"Ich brauche Hilfe.",so:"iş brauhe hilfe",st:"Yardıma ihtiyacım var.",c:{ich:"brauche",du:"brauchst",er:"braucht",wir:"brauchen",ihr:"braucht",sie:"brauchen"}},
+  {de:"bringen",emo:"📦",ok:"bringen",tr:"getirmek",sd:"Ich bringe das Wasser.",so:"iş bringe das vasa",st:"Suyu getiriyorum.",c:{ich:"bringe",du:"bringst",er:"bringt",wir:"bringen",ihr:"bringt",sie:"bringen"}},
+  {de:"tragen",emo:"🧥",ok:"traagen",tr:"taşımak / giymek",sd:"Ich trage eine Jacke.",so:"iş traage ayne yake",st:"Bir ceket giyiyorum.",c:{ich:"trage",du:"trägst",er:"trägt",wir:"tragen",ihr:"tragt",sie:"tragen"}},
+  {de:"sitzen",emo:"🪑",ok:"zitsen",tr:"oturmak",sd:"Ich sitze auf dem Stuhl.",so:"iş zitse auf dem ştuul",st:"Sandalyede oturuyorum.",c:{ich:"sitze",du:"sitzt",er:"sitzt",wir:"sitzen",ihr:"sitzt",sie:"sitzen"}},
+  {de:"stehen",emo:"🧍",ok:"şteen",tr:"ayakta durmak",sd:"Ich stehe an der Tür.",so:"iş ştee-e an dea tüür",st:"Kapıda duruyorum.",c:{ich:"stehe",du:"stehst",er:"steht",wir:"stehen",ihr:"steht",sie:"stehen"}},
+  {de:"springen",emo:"🤾",ok:"şpringen",tr:"zıplamak",sd:"Ich springe hoch.",so:"iş şpringe hoh",st:"Yükseğe zıplıyorum.",c:{ich:"springe",du:"springst",er:"springt",wir:"springen",ihr:"springt",sie:"springen"}},
+  {de:"lachen",emo:"😄",ok:"lahen",tr:"gülmek",sd:"Ich lache viel.",so:"iş lahe fiil",st:"Çok gülüyorum.",c:{ich:"lache",du:"lachst",er:"lacht",wir:"lachen",ihr:"lacht",sie:"lachen"}},
+  {de:"warten",emo:"⏳",ok:"varten",tr:"beklemek",sd:"Ich warte auf dich.",so:"iş varte auf diş",st:"Seni bekliyorum.",c:{ich:"warte",du:"wartest",er:"wartet",wir:"warten",ihr:"wartet",sie:"warten"}},
+  {de:"bezahlen",emo:"💳",ok:"betsaalen",tr:"ödemek",sd:"Ich bezahle die Rechnung.",so:"iş betsaale di reşnung",st:"Hesabı ödüyorum.",c:{ich:"bezahle",du:"bezahlst",er:"bezahlt",wir:"bezahlen",ihr:"bezahlt",sie:"bezahlen"}},
+  {de:"zeigen",emo:"👉",ok:"tsaygen",tr:"göstermek",sd:"Ich zeige dir ein Foto.",so:"iş tsayge dia ayn foto",st:"Sana bir fotoğraf gösteriyorum.",c:{ich:"zeige",du:"zeigst",er:"zeigt",wir:"zeigen",ihr:"zeigt",sie:"zeigen"}},
+  {de:"bleiben",emo:"🏠",ok:"blayben",tr:"kalmak",sd:"Ich bleibe zu Hause.",so:"iş blaybe tsu hauze",st:"Evde kalıyorum.",c:{ich:"bleibe",du:"bleibst",er:"bleibt",wir:"bleiben",ihr:"bleibt",sie:"bleiben"}},
+  {de:"leben",emo:"🌱",ok:"leeben",tr:"yaşamak",sd:"Ich lebe glücklich.",so:"iş leebe glükliş",st:"Mutlu yaşıyorum.",c:{ich:"lebe",du:"lebst",er:"lebt",wir:"leben",ihr:"lebt",sie:"leben"}},
+  {de:"fühlen",emo:"💗",ok:"füülen",tr:"hissetmek",sd:"Ich fühle mich gut.",so:"iş füüle miş gut",st:"Kendimi iyi hissediyorum.",c:{ich:"fühle",du:"fühlst",er:"fühlt",wir:"fühlen",ihr:"fühlt",sie:"fühlen"}},
+  {de:"glauben",emo:"🙏",ok:"glauben",tr:"inanmak",sd:"Ich glaube dir.",so:"iş glaube dia",st:"Sana inanıyorum.",c:{ich:"glaube",du:"glaubst",er:"glaubt",wir:"glauben",ihr:"glaubt",sie:"glauben"}},
+  {de:"hoffen",emo:"🤞",ok:"hofen",tr:"ummak",sd:"Ich hoffe es sehr.",so:"iş hofe es zeea",st:"Çok umuyorum.",c:{ich:"hoffe",du:"hoffst",er:"hofft",wir:"hoffen",ihr:"hofft",sie:"hoffen"}},
+  {de:"vergessen",emo:"🤦",ok:"fergesen",tr:"unutmak",sd:"Ich vergesse nichts.",so:"iş fergese nihts",st:"Hiçbir şeyi unutmam.",c:{ich:"vergesse",du:"vergisst",er:"vergisst",wir:"vergessen",ihr:"vergesst",sie:"vergessen"}},
+  {de:"treffen",emo:"🤝",ok:"trefen",tr:"buluşmak",sd:"Ich treffe einen Freund.",so:"iş trefe aynen froynt",st:"Bir arkadaşla buluşuyorum.",c:{ich:"treffe",du:"triffst",er:"trifft",wir:"treffen",ihr:"trefft",sie:"treffen"}},
+  {de:"besuchen",emo:"🚪",ok:"bezuuhen",tr:"ziyaret etmek",sd:"Ich besuche meine Oma.",so:"iş bezuuhe mayne oma",st:"Nineme ziyarete gidiyorum.",c:{ich:"besuche",du:"besuchst",er:"besucht",wir:"besuchen",ihr:"besucht",sie:"besuchen"}},
+  {de:"einladen",emo:"💌",ok:"aynlaaden",tr:"davet etmek",sd:"Ich lade dich ein.",so:"iş laade diş ayn",st:"Seni davet ediyorum.",c:{ich:"lade ein",du:"lädst ein",er:"lädt ein",wir:"laden ein",ihr:"ladet ein",sie:"laden ein"}},
+  {de:"anrufen",emo:"📞",ok:"anruufen",tr:"telefonla aramak",sd:"Ich rufe dich an.",so:"iş ruufe diş an",st:"Seni arıyorum (telefonla).",c:{ich:"rufe an",du:"rufst an",er:"ruft an",wir:"rufen an",ihr:"ruft an",sie:"rufen an"}},
+  {de:"schicken",emo:"📤",ok:"şiken",tr:"göndermek",sd:"Ich schicke dir ein Bild.",so:"iş şike dia ayn bilt",st:"Sana bir resim gönderiyorum.",c:{ich:"schicke",du:"schickst",er:"schickt",wir:"schicken",ihr:"schickt",sie:"schicken"}},
+  {de:"bekommen",emo:"🎁",ok:"bekomen",tr:"almak (kavuşmak)",sd:"Ich bekomme ein Geschenk.",so:"iş bekome ayn geşenk",st:"Bir hediye alıyorum.",c:{ich:"bekomme",du:"bekommst",er:"bekommt",wir:"bekommen",ihr:"bekommt",sie:"bekommen"}},
+  {de:"verlieren",emo:"😞",ok:"ferliiren",tr:"kaybetmek",sd:"Ich verliere mein Handy.",so:"iş ferliire mayn hendi",st:"Telefonumu kaybediyorum.",c:{ich:"verliere",du:"verlierst",er:"verliert",wir:"verlieren",ihr:"verliert",sie:"verlieren"}},
+  {de:"gewinnen",emo:"🏆",ok:"gevinen",tr:"kazanmak",sd:"Ich gewinne das Spiel.",so:"iş gevine das şpiil",st:"Oyunu kazanıyorum.",c:{ich:"gewinne",du:"gewinnst",er:"gewinnt",wir:"gewinnen",ihr:"gewinnt",sie:"gewinnen"}},
+  {de:"beginnen",emo:"▶️",ok:"beginen",tr:"başlamak",sd:"Ich beginne jetzt.",so:"iş begine yetst",st:"Şimdi başlıyorum.",c:{ich:"beginne",du:"beginnst",er:"beginnt",wir:"beginnen",ihr:"beginnt",sie:"beginnen"}},
+  {de:"aufhören",emo:"⏹️",ok:"aufhöören",tr:"durmak / bırakmak",sd:"Ich höre jetzt auf.",so:"iş hööre yetst auf",st:"Şimdi bırakıyorum.",c:{ich:"höre auf",du:"hörst auf",er:"hört auf",wir:"hören auf",ihr:"hört auf",sie:"hören auf"}},
+  {de:"putzen",emo:"🧹",ok:"putsen",tr:"temizlemek",sd:"Ich putze mein Zimmer.",so:"iş putse mayn tsima",st:"Odamı temizliyorum.",c:{ich:"putze",du:"putzt",er:"putzt",wir:"putzen",ihr:"putzt",sie:"putzen"}},
+  {de:"waschen",emo:"🧼",ok:"vaşen",tr:"yıkamak",sd:"Ich wasche meine Hände.",so:"iş vaşe mayne hende",st:"Ellerimi yıkıyorum.",c:{ich:"wasche",du:"wäschst",er:"wäscht",wir:"waschen",ihr:"wascht",sie:"waschen"}},
+  {de:"duschen",emo:"🚿",ok:"duşen",tr:"duş almak",sd:"Ich dusche am Morgen.",so:"iş duşe am morgen",st:"Sabah duş alıyorum.",c:{ich:"dusche",du:"duschst",er:"duscht",wir:"duschen",ihr:"duscht",sie:"duschen"}},
+  {de:"anziehen",emo:"🧥",ok:"antsiien",tr:"giyinmek",sd:"Ich ziehe eine Jacke an.",so:"iş tsiie ayne yake an",st:"Bir ceket giyiyorum.",c:{ich:"ziehe an",du:"ziehst an",er:"zieht an",wir:"ziehen an",ihr:"zieht an",sie:"ziehen an"}},
+  {de:"aufstehen",emo:"⏰",ok:"aufşteen",tr:"(yataktan) kalkmak",sd:"Ich stehe früh auf.",so:"iş ştee-e früü auf",st:"Erken kalkıyorum.",c:{ich:"stehe auf",du:"stehst auf",er:"steht auf",wir:"stehen auf",ihr:"steht auf",sie:"stehen auf"}},
+  {de:"fallen",emo:"🤕",ok:"falen",tr:"düşmek",sd:"Ich falle fast hin.",so:"iş fale fast hin",st:"Neredeyse düşüyorum.",c:{ich:"falle",du:"fällst",er:"fällt",wir:"fallen",ihr:"fallt",sie:"fallen"}},
+  {de:"werfen",emo:"🤾",ok:"verfen",tr:"atmak",sd:"Ich werfe den Ball.",so:"iş verfe den bal",st:"Topu atıyorum.",c:{ich:"werfe",du:"wirfst",er:"wirft",wir:"werfen",ihr:"werft",sie:"werfen"}},
+  {de:"fangen",emo:"🧤",ok:"fangen",tr:"yakalamak",sd:"Ich fange den Ball.",so:"iş fange den bal",st:"Topu yakalıyorum.",c:{ich:"fange",du:"fängst",er:"fängt",wir:"fangen",ihr:"fangt",sie:"fangen"}},
+  {de:"ziehen",emo:"↩️",ok:"tsiien",tr:"çekmek",sd:"Ich ziehe an der Tür.",so:"iş tsiie an dea tüür",st:"Kapıyı çekiyorum.",c:{ich:"ziehe",du:"ziehst",er:"zieht",wir:"ziehen",ihr:"zieht",sie:"ziehen"}},
+  {de:"drücken",emo:"🔘",ok:"drüken",tr:"basmak",sd:"Ich drücke den Knopf.",so:"iş drüke den knopf",st:"Düğmeye basıyorum.",c:{ich:"drücke",du:"drückst",er:"drückt",wir:"drücken",ihr:"drückt",sie:"drücken"}},
+  {de:"reden",emo:"💬",ok:"reeden",tr:"konuşmak",sd:"Ich rede mit dir.",so:"iş reede mit dia",st:"Seninle konuşuyorum.",c:{ich:"rede",du:"redest",er:"redet",wir:"reden",ihr:"redet",sie:"reden"}},
+  {de:"erzählen",emo:"📖",ok:"ertsäälen",tr:"anlatmak",sd:"Ich erzähle eine Geschichte.",so:"iş ertsääle ayne geşihte",st:"Bir hikâye anlatıyorum.",c:{ich:"erzähle",du:"erzählst",er:"erzählt",wir:"erzählen",ihr:"erzählt",sie:"erzählen"}},
+  {de:"zählen",emo:"🔢",ok:"tsäälen",tr:"saymak",sd:"Ich zähle bis zehn.",so:"iş tsääle bis tseen",st:"Ona kadar sayıyorum.",c:{ich:"zähle",du:"zählst",er:"zählt",wir:"zählen",ihr:"zählt",sie:"zählen"}},
+  {de:"rechnen",emo:"➗",ok:"reşnen",tr:"hesaplamak",sd:"Ich rechne gut.",so:"iş reşne gut",st:"İyi hesap yaparım.",c:{ich:"rechne",du:"rechnest",er:"rechnet",wir:"rechnen",ihr:"rechnet",sie:"rechnen"}},
+  {de:"üben",emo:"📝",ok:"üüben",tr:"alıştırma yapmak",sd:"Ich übe jeden Tag.",so:"iş üübe yeeden taak",st:"Her gün alıştırma yapıyorum.",c:{ich:"übe",du:"übst",er:"übt",wir:"üben",ihr:"übt",sie:"üben"}},
+  {de:"reisen",emo:"🧳",ok:"rayzen",tr:"seyahat etmek",sd:"Ich reise gern.",so:"iş rayze gern",st:"Seyahat etmeyi severim.",c:{ich:"reise",du:"reist",er:"reist",wir:"reisen",ihr:"reist",sie:"reisen"}},
+  {de:"fliegen",emo:"✈️",ok:"fliigen",tr:"uçmak",sd:"Ich fliege nach Berlin.",so:"iş fliige nah berliin",st:"Berlin'e uçuyorum.",c:{ich:"fliege",du:"fliegst",er:"fliegt",wir:"fliegen",ihr:"fliegt",sie:"fliegen"}},
+  {de:"rennen",emo:"🏃",ok:"renen",tr:"koşmak (hızlı)",sd:"Ich renne schnell.",so:"iş rene şnel",st:"Hızlı koşuyorum.",c:{ich:"renne",du:"rennst",er:"rennt",wir:"rennen",ihr:"rennt",sie:"rennen"}},
+  {de:"weinen",emo:"😢",ok:"vaynen",tr:"ağlamak",sd:"Ich weine manchmal.",so:"iş vayne manhmal",st:"Bazen ağlarım.",c:{ich:"weine",du:"weinst",er:"weint",wir:"weinen",ihr:"weint",sie:"weinen"}},
+  {de:"lächeln",emo:"🙂",ok:"leşeln",tr:"gülümsemek",sd:"Ich lächle dich an.",so:"iş leşle diş an",st:"Sana gülümsüyorum.",c:{ich:"lächle",du:"lächelst",er:"lächelt",wir:"lächeln",ihr:"lächelt",sie:"lächeln"}},
+  {de:"küssen",emo:"💋",ok:"küsen",tr:"öpmek",sd:"Ich küsse dich.",so:"iş küse diş",st:"Seni öpüyorum.",c:{ich:"küsse",du:"küsst",er:"küsst",wir:"küssen",ihr:"küsst",sie:"küssen"}},
+  {de:"umarmen",emo:"🤗",ok:"umarmen",tr:"sarılmak",sd:"Ich umarme dich.",so:"iş umarme diş",st:"Sana sarılıyorum.",c:{ich:"umarme",du:"umarmst",er:"umarmt",wir:"umarmen",ihr:"umarmt",sie:"umarmen"}},
+  {de:"träumen",emo:"💭",ok:"troymen",tr:"rüya görmek / hayal kurmak",sd:"Ich träume von dir.",so:"iş troyme fon dia",st:"Seni rüyamda görüyorum.",c:{ich:"träume",du:"träumst",er:"träumt",wir:"träumen",ihr:"träumt",sie:"träumen"}},
+  {de:"kennen",emo:"🧑‍🤝‍🧑",ok:"kenen",tr:"tanımak",sd:"Ich kenne dich gut.",so:"iş kene diş gut",st:"Seni iyi tanıyorum.",c:{ich:"kenne",du:"kennst",er:"kennt",wir:"kennen",ihr:"kennt",sie:"kennen"}},
+  {de:"wünschen",emo:"🌟",ok:"vünşen",tr:"dilemek",sd:"Ich wünsche dir Glück.",so:"iş vünşe dia glük",st:"Sana şans diliyorum.",c:{ich:"wünsche",du:"wünschst",er:"wünscht",wir:"wünschen",ihr:"wünscht",sie:"wünschen"}},
+  {de:"danken",emo:"🙇",ok:"danken",tr:"teşekkür etmek",sd:"Ich danke dir.",so:"iş danke dia",st:"Sana teşekkür ederim.",c:{ich:"danke",du:"dankst",er:"dankt",wir:"danken",ihr:"dankt",sie:"danken"}},
+  {de:"grüßen",emo:"👋",ok:"grüsen",tr:"selamlamak",sd:"Ich grüße dich.",so:"iş grüse diş",st:"Seni selamlıyorum.",c:{ich:"grüße",du:"grüßt",er:"grüßt",wir:"grüßen",ihr:"grüßt",sie:"grüßen"}},
+  {de:"feiern",emo:"🎉",ok:"fayern",tr:"kutlamak",sd:"Ich feiere Geburtstag.",so:"iş fayere geburtstaak",st:"Doğum günü kutluyorum.",c:{ich:"feiere",du:"feierst",er:"feiert",wir:"feiern",ihr:"feiert",sie:"feiern"}},
+  {de:"verkaufen",emo:"🏷️",ok:"ferkaufen",tr:"satmak",sd:"Ich verkaufe mein Fahrrad.",so:"iş ferkaufe mayn faarrat",st:"Bisikletimi satıyorum.",c:{ich:"verkaufe",du:"verkaufst",er:"verkauft",wir:"verkaufen",ihr:"verkauft",sie:"verkaufen"}},
+  {de:"bauen",emo:"🏗️",ok:"bauen",tr:"inşa etmek / yapmak",sd:"Ich baue ein Haus.",so:"iş baue ayn haus",st:"Bir ev yapıyorum.",c:{ich:"baue",du:"baust",er:"baut",wir:"bauen",ihr:"baut",sie:"bauen"}},
+  {de:"reparieren",emo:"🔧",ok:"repariiren",tr:"tamir etmek",sd:"Ich repariere das Auto.",so:"iş repariire das auto",st:"Arabayı tamir ediyorum.",c:{ich:"repariere",du:"reparierst",er:"repariert",wir:"reparieren",ihr:"repariert",sie:"reparieren"}},
+  {de:"sagen",emo:"🗣️",ok:"zaagen",tr:"söylemek / demek",sd:"Ich sage die Wahrheit.",so:"iş zaage di vaarhayt",st:"Doğruyu söylüyorum.",c:{ich:"sage",du:"sagst",er:"sagt",wir:"sagen",ihr:"sagt",sie:"sagen"}},
+  {de:"heißen",emo:"📛",ok:"haysen",tr:"adı ... olmak",sd:"Ich heiße Aylin.",so:"iş hayse aylin",st:"Benim adım Aylin.",c:{ich:"heiße",du:"heißt",er:"heißt",wir:"heißen",ihr:"heißt",sie:"heißen"}},
+  {de:"wiederholen",emo:"🔁",ok:"viidaholen",tr:"tekrarlamak",sd:"Ich wiederhole das Wort.",so:"iş viidahoole das vort",st:"Kelimeyi tekrar ediyorum.",c:{ich:"wiederhole",du:"wiederholst",er:"wiederholt",wir:"wiederholen",ihr:"wiederholt",sie:"wiederholen"}},
+  {de:"erklären",emo:"👩‍🏫",ok:"erkläären",tr:"açıklamak",sd:"Ich erkläre die Aufgabe.",so:"iş erklääre di aufgaabe",st:"Ödevi açıklıyorum.",c:{ich:"erkläre",du:"erklärst",er:"erklärt",wir:"erklären",ihr:"erklärt",sie:"erklären"}},
+  {de:"probieren",emo:"🥄",ok:"probiiren",tr:"denemek / tatmak",sd:"Ich probiere den Kuchen.",so:"iş probiire den kuuhen",st:"Pastayı tadıyorum.",c:{ich:"probiere",du:"probierst",er:"probiert",wir:"probieren",ihr:"probiert",sie:"probieren"}},
+  {de:"schmecken",emo:"😋",ok:"şmeken",tr:"tadı olmak",sd:"Das Essen schmeckt gut.",so:"das esen şmekt gut",st:"Yemek güzel.",c:{ich:"schmecke",du:"schmeckst",er:"schmeckt",wir:"schmecken",ihr:"schmeckt",sie:"schmecken"}},
+  {de:"riechen",emo:"👃",ok:"riihen",tr:"koklamak / kokmak",sd:"Die Blume riecht gut.",so:"di blume riht gut",st:"Çiçek güzel kokuyor.",c:{ich:"rieche",du:"riechst",er:"riecht",wir:"riechen",ihr:"riecht",sie:"riechen"}},
+  {de:"schneiden",emo:"✂️",ok:"şnayden",tr:"kesmek",sd:"Ich schneide das Brot.",so:"iş şnayde das broot",st:"Ekmeği kesiyorum.",c:{ich:"schneide",du:"schneidest",er:"schneidet",wir:"schneiden",ihr:"schneidet",sie:"schneiden"}},
+  {de:"backen",emo:"🍰",ok:"baken",tr:"fırında pişirmek",sd:"Ich backe einen Kuchen.",so:"iş bake aynen kuuhen",st:"Bir pasta pişiriyorum.",c:{ich:"backe",du:"backst",er:"backt",wir:"backen",ihr:"backt",sie:"backen"}},
+  {de:"mischen",emo:"🥣",ok:"mişen",tr:"karıştırmak",sd:"Ich mische die Farben.",so:"iş mişe di farben",st:"Renkleri karıştırıyorum.",c:{ich:"mische",du:"mischst",er:"mischt",wir:"mischen",ihr:"mischt",sie:"mischen"}},
+  {de:"halten",emo:"✊",ok:"halten",tr:"tutmak",sd:"Ich halte deine Hand.",so:"iş halte dayne hant",st:"Elini tutuyorum.",c:{ich:"halte",du:"hältst",er:"hält",wir:"halten",ihr:"haltet",sie:"halten"}},
+  {de:"legen",emo:"📥",ok:"leegen",tr:"koymak (yatık)",sd:"Ich lege das Buch auf den Tisch.",so:"iş leege das buh auf den tiş",st:"Kitabı masaya koyuyorum.",c:{ich:"lege",du:"legst",er:"legt",wir:"legen",ihr:"legt",sie:"legen"}},
+  {de:"stellen",emo:"🥛",ok:"ştelen",tr:"koymak (dik)",sd:"Ich stelle das Glas hin.",so:"iş ştele das glaas hin",st:"Bardağı koyuyorum.",c:{ich:"stelle",du:"stellst",er:"stellt",wir:"stellen",ihr:"stellt",sie:"stellen"}},
+  {de:"setzen",emo:"🪑",ok:"zetsen",tr:"oturmak (oturtmak)",sd:"Ich setze mich hin.",so:"iş zetse miş hin",st:"Oturuyorum.",c:{ich:"setze",du:"setzt",er:"setzt",wir:"setzen",ihr:"setzt",sie:"setzen"}},
+  {de:"drehen",emo:"🔄",ok:"dreen",tr:"döndürmek / çevirmek",sd:"Ich drehe den Schlüssel.",so:"iş dree-e den şlüsel",st:"Anahtarı çeviriyorum.",c:{ich:"drehe",du:"drehst",er:"dreht",wir:"drehen",ihr:"dreht",sie:"drehen"}},
+  {de:"klopfen",emo:"🚪",ok:"klopfen",tr:"vurmak (kapıya)",sd:"Ich klopfe an die Tür.",so:"iş klopfe an di tüür",st:"Kapıyı çalıyorum.",c:{ich:"klopfe",du:"klopfst",er:"klopft",wir:"klopfen",ihr:"klopft",sie:"klopfen"}},
+  {de:"klingeln",emo:"🔔",ok:"klingeln",tr:"zil çalmak",sd:"Das Telefon klingelt.",so:"das telefoon klingelt",st:"Telefon çalıyor.",c:{ich:"klingle",du:"klingelst",er:"klingelt",wir:"klingeln",ihr:"klingelt",sie:"klingeln"}},
+  {de:"aufräumen",emo:"🧹",ok:"aufroymen",tr:"toplamak / düzenlemek",sd:"Ich räume mein Zimmer auf.",so:"iş royme mayn tsima auf",st:"Odamı topluyorum.",c:{ich:"räume auf",du:"räumst auf",er:"räumt auf",wir:"räumen auf",ihr:"räumt auf",sie:"räumen auf"}},
+  {de:"sammeln",emo:"🗃️",ok:"zameln",tr:"toplamak (koleksiyon)",sd:"Ich sammle Sticker.",so:"iş zamle ştika",st:"Çıkartma biriktiriyorum.",c:{ich:"sammle",du:"sammelst",er:"sammelt",wir:"sammeln",ihr:"sammelt",sie:"sammeln"}},
+  {de:"teilen",emo:"🤝",ok:"taylen",tr:"paylaşmak",sd:"Ich teile mein Essen.",so:"iş tayle mayn esen",st:"Yemeğimi paylaşıyorum.",c:{ich:"teile",du:"teilst",er:"teilt",wir:"teilen",ihr:"teilt",sie:"teilen"}},
+  {de:"schenken",emo:"🎁",ok:"şenken",tr:"hediye etmek",sd:"Ich schenke dir Blumen.",so:"iş şenke dia blumen",st:"Sana çiçek hediye ediyorum.",c:{ich:"schenke",du:"schenkst",er:"schenkt",wir:"schenken",ihr:"schenkt",sie:"schenken"}},
+  {de:"sparen",emo:"🐷",ok:"şpaaren",tr:"biriktirmek (para)",sd:"Ich spare mein Geld.",so:"iş şpaare mayn gelt",st:"Paramı biriktiriyorum.",c:{ich:"spare",du:"sparst",er:"spart",wir:"sparen",ihr:"spart",sie:"sparen"}},
+  {de:"verdienen",emo:"💶",ok:"ferdiinen",tr:"kazanmak (para)",sd:"Mein Vater verdient Geld.",so:"mayn faata ferdiint gelt",st:"Babam para kazanıyor.",c:{ich:"verdiene",du:"verdienst",er:"verdient",wir:"verdienen",ihr:"verdient",sie:"verdienen"}},
+  {de:"kosten",emo:"🏷️",ok:"kosten",tr:"(fiyatı) olmak",sd:"Das Buch kostet zehn Euro.",so:"das buh kostet tseen oyro",st:"Kitap on euro.",c:{ich:"koste",du:"kostest",er:"kostet",wir:"kosten",ihr:"kostet",sie:"kosten"}},
+  {de:"mieten",emo:"🏢",ok:"miiten",tr:"kiralamak",sd:"Wir mieten eine Wohnung.",so:"via miiten ayne voonung",st:"Bir daire kiralıyoruz.",c:{ich:"miete",du:"mietest",er:"mietet",wir:"mieten",ihr:"mietet",sie:"mieten"}},
+  {de:"leihen",emo:"🔁",ok:"layen",tr:"ödünç vermek / almak",sd:"Ich leihe dir mein Buch.",so:"iş laye dia mayn buh",st:"Sana kitabımı ödünç veriyorum.",c:{ich:"leihe",du:"leihst",er:"leiht",wir:"leihen",ihr:"leiht",sie:"leihen"}},
+  {de:"zeichnen",emo:"✏️",ok:"tsayhnen",tr:"çizmek",sd:"Ich zeichne ein Herz.",so:"iş tsayhne ayn herts",st:"Bir kalp çiziyorum.",c:{ich:"zeichne",du:"zeichnest",er:"zeichnet",wir:"zeichnen",ihr:"zeichnet",sie:"zeichnen"}},
+  {de:"reiten",emo:"🐴",ok:"rayten",tr:"ata binmek",sd:"Ich reite ein Pferd.",so:"iş rayte ayn pfert",st:"Ata biniyorum.",c:{ich:"reite",du:"reitest",er:"reitet",wir:"reiten",ihr:"reitet",sie:"reiten"}},
+  {de:"klettern",emo:"🧗",ok:"kletern",tr:"tırmanmak",sd:"Ich klettere auf den Baum.",so:"iş kletere auf den baum",st:"Ağaca tırmanıyorum.",c:{ich:"klettere",du:"kletterst",er:"klettert",wir:"klettern",ihr:"klettert",sie:"klettern"}},
+  {de:"wandern",emo:"🥾",ok:"vandern",tr:"doğa yürüyüşü yapmak",sd:"Wir wandern im Wald.",so:"via vandern im valt",st:"Ormanda yürüyoruz.",c:{ich:"wandere",du:"wanderst",er:"wandert",wir:"wandern",ihr:"wandert",sie:"wandern"}},
+  {de:"angeln",emo:"🎣",ok:"angeln",tr:"balık tutmak",sd:"Mein Opa angelt gern.",so:"mayn opa angelt gern",st:"Dedem balık tutmayı sever.",c:{ich:"angle",du:"angelst",er:"angelt",wir:"angeln",ihr:"angelt",sie:"angeln"}},
+  {de:"pflanzen",emo:"🌱",ok:"pflantsen",tr:"dikmek (bitki)",sd:"Ich pflanze einen Baum.",so:"iş pflantse aynen baum",st:"Bir ağaç dikiyorum.",c:{ich:"pflanze",du:"pflanzt",er:"pflanzt",wir:"pflanzen",ihr:"pflanzt",sie:"pflanzen"}},
+  {de:"gießen",emo:"💧",ok:"giisen",tr:"sulamak",sd:"Ich gieße die Blumen.",so:"iş giise di blumen",st:"Çiçekleri suluyorum.",c:{ich:"gieße",du:"gießt",er:"gießt",wir:"gießen",ihr:"gießt",sie:"gießen"}},
+  {de:"füttern",emo:"🐕",ok:"fütern",tr:"beslemek (hayvan)",sd:"Ich füttere den Hund.",so:"iş fütere den hunt",st:"Köpeği besliyorum.",c:{ich:"füttere",du:"fütterst",er:"füttert",wir:"füttern",ihr:"füttert",sie:"füttern"}},
+  {de:"streicheln",emo:"🐱",ok:"ştrayheln",tr:"okşamak",sd:"Ich streichle die Katze.",so:"iş ştrayhle di katse",st:"Kediyi okşuyorum.",c:{ich:"streichle",du:"streichelst",er:"streichelt",wir:"streicheln",ihr:"streichelt",sie:"streicheln"}},
+  {de:"beißen",emo:"🦷",ok:"baysen",tr:"ısırmak",sd:"Der Hund beißt nicht.",so:"dea hunt bayst niht",st:"Köpek ısırmaz.",c:{ich:"beiße",du:"beißt",er:"beißt",wir:"beißen",ihr:"beißt",sie:"beißen"}},
+  {de:"bellen",emo:"🐕",ok:"belen",tr:"havlamak",sd:"Der Hund bellt laut.",so:"dea hunt belt laut",st:"Köpek sesli havlıyor.",c:{ich:"belle",du:"bellst",er:"bellt",wir:"bellen",ihr:"bellt",sie:"bellen"}},
+  {de:"verstecken",emo:"🙈",ok:"ferşteken",tr:"saklamak",sd:"Ich verstecke das Geschenk.",so:"iş ferşteke das geşenk",st:"Hediyeyi saklıyorum.",c:{ich:"verstecke",du:"versteckst",er:"versteckt",wir:"verstecken",ihr:"versteckt",sie:"verstecken"}},
+  {de:"retten",emo:"🦸",ok:"reten",tr:"kurtarmak",sd:"Ich rette die Katze.",so:"iş rete di katse",st:"Kediyi kurtarıyorum.",c:{ich:"rette",du:"rettest",er:"rettet",wir:"retten",ihr:"rettet",sie:"retten"}},
+  {de:"wecken",emo:"⏰",ok:"veken",tr:"uyandırmak",sd:"Ich wecke meinen Bruder.",so:"iş veke maynen bruda",st:"Kardeşimi uyandırıyorum.",c:{ich:"wecke",du:"weckst",er:"weckt",wir:"wecken",ihr:"weckt",sie:"wecken"}},
+  {de:"frühstücken",emo:"🥐",ok:"früüştüken",tr:"kahvaltı yapmak",sd:"Ich frühstücke um acht.",so:"iş früüştüke um aht",st:"Saat sekizde kahvaltı yapıyorum.",c:{ich:"frühstücke",du:"frühstückst",er:"frühstückt",wir:"frühstücken",ihr:"frühstückt",sie:"frühstücken"}},
+  {de:"telefonieren",emo:"📱",ok:"telefoniiren",tr:"telefonla konuşmak",sd:"Ich telefoniere mit Oma.",so:"iş telefoniire mit oma",st:"Ninemle telefonda konuşuyorum.",c:{ich:"telefoniere",du:"telefonierst",er:"telefoniert",wir:"telefonieren",ihr:"telefoniert",sie:"telefonieren"}},
+  {de:"fernsehen",emo:"📺",ok:"fernzeeen",tr:"televizyon izlemek",sd:"Ich sehe abends fern.",so:"iş zee-e aabents fern",st:"Akşamları televizyon izliyorum.",c:{ich:"sehe fern",du:"siehst fern",er:"sieht fern",wir:"sehen fern",ihr:"seht fern",sie:"sehen fern"}},
+  {de:"einkaufen",emo:"🛒",ok:"aynkaufen",tr:"alışveriş yapmak",sd:"Ich kaufe im Supermarkt ein.",so:"iş kaufe im zuupamarkt ayn",st:"Markette alışveriş yapıyorum.",c:{ich:"kaufe ein",du:"kaufst ein",er:"kauft ein",wir:"kaufen ein",ihr:"kauft ein",sie:"kaufen ein"}},
+  {de:"mitkommen",emo:"🚶‍♀️",ok:"mitkomen",tr:"birlikte gelmek",sd:"Kommst du mit?",so:"komst du mit",st:"Benimle gelir misin?",c:{ich:"komme mit",du:"kommst mit",er:"kommt mit",wir:"kommen mit",ihr:"kommt mit",sie:"kommen mit"}},
+  {de:"ankommen",emo:"🏁",ok:"ankomen",tr:"varmak / ulaşmak",sd:"Der Zug kommt an.",so:"dea tsuuk komt an",st:"Tren varıyor.",c:{ich:"komme an",du:"kommst an",er:"kommt an",wir:"kommen an",ihr:"kommt an",sie:"kommen an"}},
+  {de:"abfahren",emo:"🚉",ok:"apfaaren",tr:"hareket etmek (araç)",sd:"Der Bus fährt ab.",so:"dea bus feert ap",st:"Otobüs kalkıyor.",c:{ich:"fahre ab",du:"fährst ab",er:"fährt ab",wir:"fahren ab",ihr:"fahrt ab",sie:"fahren ab"}},
+  {de:"umsteigen",emo:"🔁",ok:"umştaygen",tr:"aktarma yapmak (araç)",sd:"Ich steige in Köln um.",so:"iş ştayge in köln um",st:"Köln'de aktarma yapıyorum.",c:{ich:"steige um",du:"steigst um",er:"steigt um",wir:"steigen um",ihr:"steigt um",sie:"steigen um"}},
+  {de:"parken",emo:"🅿️",ok:"parken",tr:"park etmek",sd:"Ich parke das Auto.",so:"iş parke das auto",st:"Arabayı park ediyorum.",c:{ich:"parke",du:"parkst",er:"parkt",wir:"parken",ihr:"parkt",sie:"parken"}},
+  {de:"kämmen",emo:"💇",ok:"kemen",tr:"taramak (saç)",sd:"Ich kämme meine Haare.",so:"iş keme mayne haare",st:"Saçımı tarıyorum.",c:{ich:"kämme",du:"kämmst",er:"kämmt",wir:"kämmen",ihr:"kämmt",sie:"kämmen"}},
+  {de:"schauen",emo:"👀",ok:"şauen",tr:"bakmak",sd:"Ich schaue aus dem Fenster.",so:"iş şaue aus deem fensta",st:"Pencereden dışarı bakıyorum.",c:{ich:"schaue",du:"schaust",er:"schaut",wir:"schauen",ihr:"schaut",sie:"schauen"}},
+  {de:"benutzen",emo:"🖱️",ok:"benutsen",tr:"kullanmak",sd:"Ich benutze den Computer.",so:"iş benutse deen kompyuuta",st:"Bilgisayarı kullanıyorum.",c:{ich:"benutze",du:"benutzt",er:"benutzt",wir:"benutzen",ihr:"benutzt",sie:"benutzen"}},
+  {de:"holen",emo:"🫴",ok:"hoolen",tr:"gidip getirmek",sd:"Ich hole das Brot.",so:"iş hoole das broot",st:"Ekmeği getiriyorum.",c:{ich:"hole",du:"holst",er:"holt",wir:"holen",ihr:"holt",sie:"holen"}},
+  {de:"packen",emo:"🎒",ok:"paken",tr:"(çanta) hazırlamak, paketlemek",sd:"Ich packe meine Tasche.",so:"iş pake mayne taşe",st:"Çantamı hazırlıyorum.",c:{ich:"packe",du:"packst",er:"packt",wir:"packen",ihr:"packt",sie:"packen"}},
+  {de:"rufen",emo:"📣",ok:"ruufen",tr:"seslenmek, çağırmak",sd:"Ich rufe meine Mama.",so:"iş ruufe mayne mama",st:"Annemi çağırıyorum.",c:{ich:"rufe",du:"rufst",er:"ruft",wir:"rufen",ihr:"ruft",sie:"rufen"}},
+  {de:"schreien",emo:"😱",ok:"şrayen",tr:"bağırmak, çığlık atmak",sd:"Das Baby schreit laut.",so:"das beebi şrayt laut",st:"Bebek çok yüksek sesle bağırıyor.",c:{ich:"schreie",du:"schreist",er:"schreit",wir:"schreien",ihr:"schreit",sie:"schreien"}},
+  {de:"flüstern",emo:"🤫",ok:"flüstern",tr:"fısıldamak",sd:"Ich flüstere ein Geheimnis.",so:"iş flüstere ayn geheymnis",st:"Bir sır fısıldıyorum.",c:{ich:"flüstere",du:"flüsterst",er:"flüstert",wir:"flüstern",ihr:"flüstert",sie:"flüstern"}},
+  {de:"lügen",emo:"🤥",ok:"lüügen",tr:"yalan söylemek",sd:"Ich lüge nie.",so:"iş lüüge nii",st:"Asla yalan söylemem.",c:{ich:"lüge",du:"lügst",er:"lügt",wir:"lügen",ihr:"lügt",sie:"lügen"}},
+  {de:"kennenlernen",emo:"🤝",ok:"kenenlernen",tr:"tanışmak",sd:"Ich lerne neue Freunde kennen.",so:"iş lerne noye froynde kenen",st:"Yeni arkadaşlarla tanışıyorum.",c:{ich:"lerne kennen",du:"lernst kennen",er:"lernt kennen",wir:"lernen kennen",ihr:"lernt kennen",sie:"lernen kennen"}},
+  {de:"aufmachen",emo:"📦",ok:"aufmahen",tr:"açmak",sd:"Ich mache die Tür auf.",so:"iş mahe di tüür auf",st:"Kapıyı açıyorum.",c:{ich:"mache auf",du:"machst auf",er:"macht auf",wir:"machen auf",ihr:"macht auf",sie:"machen auf"}},
+  {de:"zumachen",emo:"🔒",ok:"tsuumahen",tr:"kapatmak",sd:"Ich mache das Fenster zu.",so:"iş mahe das fensta tsuu",st:"Pencereyi kapatıyorum.",c:{ich:"mache zu",du:"machst zu",er:"macht zu",wir:"machen zu",ihr:"macht zu",sie:"machen zu"}},
+  {de:"einschlafen",emo:"😴",ok:"aynşlaafen",tr:"uykuya dalmak",sd:"Ich schlafe schnell ein.",so:"iş şlaafe şnel ayn",st:"Çabucak uykuya dalıyorum.",c:{ich:"schlafe ein",du:"schläfst ein",er:"schläft ein",wir:"schlafen ein",ihr:"schlaft ein",sie:"schlafen ein"}},
+  {de:"aufwachen",emo:"🌅",ok:"aufvahen",tr:"uyanmak",sd:"Ich wache um sieben Uhr auf.",so:"iş vahe um ziiben uua auf",st:"Saat yedide uyanıyorum.",c:{ich:"wache auf",du:"wachst auf",er:"wacht auf",wir:"wachen auf",ihr:"wacht auf",sie:"wachen auf"}},
+  {de:"ausziehen",emo:"🧦",ok:"austsii-en",tr:"(giysi) çıkarmak",sd:"Ich ziehe die Schuhe aus.",so:"iş tsii-e di şuu-e aus",st:"Ayakkabılarımı çıkarıyorum.",c:{ich:"ziehe aus",du:"ziehst aus",er:"zieht aus",wir:"ziehen aus",ihr:"zieht aus",sie:"ziehen aus"}},
+  {de:"mitbringen",emo:"🎁",ok:"mitbringen",tr:"yanında getirmek",sd:"Ich bringe Kuchen mit.",so:"iş bringe kuuhen mit",st:"Yanımda pasta getiriyorum.",c:{ich:"bringe mit",du:"bringst mit",er:"bringt mit",wir:"bringen mit",ihr:"bringt mit",sie:"bringen mit"}},
+  {de:"zurückkommen",emo:"↩️",ok:"tsurükkomen",tr:"geri gelmek",sd:"Ich komme um fünf Uhr zurück.",so:"iş kome um fünf uua tsurük",st:"Saat beşte geri geliyorum.",c:{ich:"komme zurück",du:"kommst zurück",er:"kommt zurück",wir:"kommen zurück",ihr:"kommt zurück",sie:"kommen zurück"}},
+  {de:"einsteigen",emo:"🚌",ok:"aynştaygen",tr:"(araca) binmek",sd:"Ich steige in den Bus ein.",so:"iş ştayge in deen bus ayn",st:"Otobüse biniyorum.",c:{ich:"steige ein",du:"steigst ein",er:"steigt ein",wir:"steigen ein",ihr:"steigt ein",sie:"steigen ein"}},
+  {de:"aussteigen",emo:"🚏",ok:"ausştaygen",tr:"(araçtan) inmek",sd:"Ich steige an der Schule aus.",so:"iş ştayge an dea şuule aus",st:"Okulun önünde iniyorum.",c:{ich:"steige aus",du:"steigst aus",er:"steigt aus",wir:"steigen aus",ihr:"steigt aus",sie:"steigen aus"}},
+  {de:"abholen",emo:"🚗",ok:"aphoolen",tr:"(birini) almaya gitmek",sd:"Mama holt mich ab.",so:"mama hoolt miş ap",st:"Annem beni almaya geliyor.",c:{ich:"hole ab",du:"holst ab",er:"holt ab",wir:"holen ab",ihr:"holt ab",sie:"holen ab"}},
+  {de:"anfangen",emo:"🏁",ok:"anfangen",tr:"başlamak",sd:"Die Schule fängt um acht Uhr an.",so:"di şuule fengt um aht uua an",st:"Okul saat sekizde başlıyor.",c:{ich:"fange an",du:"fängst an",er:"fängt an",wir:"fangen an",ihr:"fangt an",sie:"fangen an"}},
+  {de:"vorlesen",emo:"📖",ok:"foorleezen",tr:"sesli okumak",sd:"Ich lese meiner Schwester vor.",so:"iş leeze mayna şvesta foor",st:"Kız kardeşime sesli kitap okuyorum.",c:{ich:"lese vor",du:"liest vor",er:"liest vor",wir:"lesen vor",ihr:"lest vor",sie:"lesen vor"}},
+  {de:"ausmachen",emo:"🌑",ok:"ausmahen",tr:"(ışık/cihaz) kapatmak",sd:"Ich mache das Licht aus.",so:"iş mahe das liht aus",st:"Işığı kapatıyorum.",c:{ich:"mache aus",du:"machst aus",er:"macht aus",wir:"machen aus",ihr:"macht aus",sie:"machen aus"}},
+  {de:"anmachen",emo:"💡",ok:"anmahen",tr:"(ışık/cihaz) açmak",sd:"Ich mache den Fernseher an.",so:"iş mahe deen fernzee-a an",st:"Televizyonu açıyorum.",c:{ich:"mache an",du:"machst an",er:"macht an",wir:"machen an",ihr:"macht an",sie:"machen an"}},
+  {de:"kleben",emo:"🧴",ok:"kleeben",tr:"yapıştırmak",sd:"Ich klebe ein Bild ins Heft.",so:"iş kleebe ayn bilt ins heft",st:"Deftere bir resim yapıştırıyorum.",c:{ich:"klebe",du:"klebst",er:"klebt",wir:"kleben",ihr:"klebt",sie:"kleben"}},
+  {de:"basteln",emo:"✂️",ok:"basteln",tr:"el işi yapmak",sd:"Wir basteln eine Karte.",so:"viia basteln ayne karte",st:"El işiyle bir kart yapıyoruz.",c:{ich:"bastle",du:"bastelst",er:"bastelt",wir:"basteln",ihr:"bastelt",sie:"basteln"}},
+  {de:"turnen",emo:"🤸",ok:"turnen",tr:"jimnastik yapmak",sd:"Ich turne in der Schule.",so:"iş turne in dea şuule",st:"Okulda jimnastik yapıyorum.",c:{ich:"turne",du:"turnst",er:"turnt",wir:"turnen",ihr:"turnt",sie:"turnen"}},
+  {de:"joggen",emo:"🏃",ok:"cogen",tr:"koşuya çıkmak (jogging)",sd:"Papa joggt jeden Morgen.",so:"papa cokt yeeden morgen",st:"Babam her sabah koşuya çıkıyor.",c:{ich:"jogge",du:"joggst",er:"joggt",wir:"joggen",ihr:"joggt",sie:"joggen"}},
+  {de:"korrigieren",emo:"✔️",ok:"koriigiiren",tr:"düzeltmek",sd:"Die Lehrerin korrigiert das Heft.",so:"di leererin koriigiirt das heft",st:"Öğretmen defteri düzeltiyor.",c:{ich:"korrigiere",du:"korrigierst",er:"korrigiert",wir:"korrigieren",ihr:"korrigiert",sie:"korrigieren"}},
+  {de:"buchstabieren",emo:"🔤",ok:"buuhştabiiren",tr:"harf harf söylemek",sd:"Ich buchstabiere meinen Namen.",so:"iş buuhştabiire maynen naamen",st:"Adımı harf harf söylüyorum.",c:{ich:"buchstabiere",du:"buchstabierst",er:"buchstabiert",wir:"buchstabieren",ihr:"buchstabiert",sie:"buchstabieren"}},
+  {de:"übersetzen",emo:"🌐",ok:"üübazetsen",tr:"çevirmek (dil)",sd:"Ich übersetze den Satz.",so:"iş üübazetse deen zats",st:"Cümleyi çeviriyorum.",c:{ich:"übersetze",du:"übersetzt",er:"übersetzt",wir:"übersetzen",ihr:"übersetzt",sie:"übersetzen"}},
+  {de:"bestellen",emo:"🍕",ok:"beştelen",tr:"sipariş etmek",sd:"Wir bestellen eine Pizza.",so:"viia beştelen ayne pitsa",st:"Pizza sipariş ediyoruz.",c:{ich:"bestelle",du:"bestellst",er:"bestellt",wir:"bestellen",ihr:"bestellt",sie:"bestellen"}},
+  {de:"tauschen",emo:"🔄",ok:"tauşen",tr:"değiş tokuş etmek",sd:"Ich tausche Sticker mit Lina.",so:"iş tauşe ştika mit liina",st:"Lina ile çıkartma değiş tokuş ediyorum.",c:{ich:"tausche",du:"tauschst",er:"tauscht",wir:"tauschen",ihr:"tauscht",sie:"tauschen"}},
+  {de:"streiten",emo:"😤",ok:"ştrayten",tr:"kavga etmek, tartışmak",sd:"Die Geschwister streiten oft.",so:"di geşvista ştrayten oft",st:"Kardeşler sık sık kavga ediyor.",c:{ich:"streite",du:"streitest",er:"streitet",wir:"streiten",ihr:"streitet",sie:"streiten"}},
+  {de:"vermissen",emo:"🥺",ok:"fermisen",tr:"özlemek",sd:"Ich vermisse meine Oma.",so:"iş fermise mayne ooma",st:"Büyükannemi özlüyorum.",c:{ich:"vermisse",du:"vermisst",er:"vermisst",wir:"vermissen",ihr:"vermisst",sie:"vermissen"}},
+  {de:"wählen",emo:"☝️",ok:"veelen",tr:"seçmek",sd:"Ich wähle die rote Farbe.",so:"iş veele di roote farbe",st:"Kırmızı rengi seçiyorum.",c:{ich:"wähle",du:"wählst",er:"wählt",wir:"wählen",ihr:"wählt",sie:"wählen"}},
+  {de:"entscheiden",emo:"⚖️",ok:"entşayden",tr:"karar vermek",sd:"Papa entscheidet heute.",so:"papa entşaydet hoyte",st:"Bugün babam karar veriyor.",c:{ich:"entscheide",du:"entscheidest",er:"entscheidet",wir:"entscheiden",ihr:"entscheidet",sie:"entscheiden"}},
+  {de:"versuchen",emo:"💪",ok:"ferzuuhen",tr:"denemek",sd:"Ich versuche es noch einmal.",so:"iş ferzuuhe es noh aynmaal",st:"Bir kez daha deniyorum.",c:{ich:"versuche",du:"versuchst",er:"versucht",wir:"versuchen",ihr:"versucht",sie:"versuchen"}},
+  {de:"gehören",emo:"🏷️",ok:"gehöören",tr:"ait olmak",sd:"Das Buch gehört mir.",so:"das buuh gehöört mia",st:"Bu kitap benim.",c:{ich:"gehöre",du:"gehörst",er:"gehört",wir:"gehören",ihr:"gehört",sie:"gehören"}},
+  {de:"passen",emo:"👟",ok:"pasen",tr:"uymak (beden, ölçü)",sd:"Die Schuhe passen gut.",so:"di şuu-e pasen guut",st:"Ayakkabılar tam oluyor.",c:{ich:"passe",du:"passt",er:"passt",wir:"passen",ihr:"passt",sie:"passen"}},
+  {de:"gefallen",emo:"😍",ok:"gefalen",tr:"hoşuna gitmek",sd:"Das Kleid gefällt mir.",so:"das klayt gefelt mia",st:"Elbise hoşuma gidiyor.",c:{ich:"gefalle",du:"gefällst",er:"gefällt",wir:"gefallen",ihr:"gefallt",sie:"gefallen"}},
+  {de:"spülen",emo:"🍽️",ok:"şpüülen",tr:"bulaşık yıkamak",sd:"Ich spüle das Geschirr.",so:"iş şpüüle das geşir",st:"Bulaşıkları yıkıyorum.",c:{ich:"spüle",du:"spülst",er:"spült",wir:"spülen",ihr:"spült",sie:"spülen"}},
+  {de:"bügeln",emo:"👔",ok:"büügeln",tr:"ütülemek",sd:"Mama bügelt die Bluse.",so:"mama büügelt di bluuze",st:"Annem bluzu ütülüyor.",c:{ich:"bügle",du:"bügelst",er:"bügelt",wir:"bügeln",ihr:"bügelt",sie:"bügeln"}},
+  {de:"decken",emo:"🍴",ok:"deken",tr:"(sofrayı) kurmak",sd:"Ich decke den Tisch.",so:"iş deke deen tiş",st:"Sofrayı kuruyorum.",c:{ich:"decke",du:"deckst",er:"deckt",wir:"decken",ihr:"deckt",sie:"decken"}},
+  {de:"schälen",emo:"🥔",ok:"şeelen",tr:"(kabuğunu) soymak",sd:"Ich schäle die Kartoffeln.",so:"iş şeele di kartofeln",st:"Patatesleri soyuyorum.",c:{ich:"schäle",du:"schälst",er:"schält",wir:"schälen",ihr:"schält",sie:"schälen"}},
+  {de:"braten",emo:"🍳",ok:"braaten",tr:"kızartmak",sd:"Papa brät Eier.",so:"papa breet aya",st:"Babam yumurta kızartıyor.",c:{ich:"brate",du:"brätst",er:"brät",wir:"braten",ihr:"bratet",sie:"braten"}},
+  {de:"schwitzen",emo:"🥵",ok:"şvitsen",tr:"terlemek",sd:"Im Sommer schwitze ich viel.",so:"im zoma şvitse iş fiil",st:"Yazın çok terliyorum.",c:{ich:"schwitze",du:"schwitzt",er:"schwitzt",wir:"schwitzen",ihr:"schwitzt",sie:"schwitzen"}},
+  {de:"frieren",emo:"🥶",ok:"friiren",tr:"üşümek",sd:"Im Winter friere ich.",so:"im vinta friire iş",st:"Kışın üşüyorum.",c:{ich:"friere",du:"frierst",er:"friert",wir:"frieren",ihr:"friert",sie:"frieren"}},
+  {de:"husten",emo:"😷",ok:"huusten",tr:"öksürmek",sd:"Ich bin krank und huste.",so:"iş bin krank unt huuste",st:"Hastayım ve öksürüyorum.",c:{ich:"huste",du:"hustest",er:"hustet",wir:"husten",ihr:"hustet",sie:"husten"}},
+  {de:"niesen",emo:"🤧",ok:"niizen",tr:"hapşırmak",sd:"Ich niese. – Gesundheit!",so:"iş niize – gezunthayt",st:"Hapşırıyorum. – Çok yaşa!",c:{ich:"niese",du:"niest",er:"niest",wir:"niesen",ihr:"niest",sie:"niesen"}},
+  {de:"wehtun",emo:"🤕",ok:"veetuun",tr:"acımak, ağrımak",sd:"Mein Kopf tut weh.",so:"mayn kopf tuut vee",st:"Başım ağrıyor.",c:{ich:"tue weh",du:"tust weh",er:"tut weh",wir:"tun weh",ihr:"tut weh",sie:"tun weh"}}
+];
+
+/* ---------- VERİ: SIFATLAR (Adjektive) -------------------------------- */
+const ADJ = [
+  {de:"groß",emo:"🐘",ok:"groos",tr:"büyük",sd:"Der Hund ist groß.",so:"dea hunt ist groos",st:"Köpek büyük."},
+  {de:"klein",emo:"🐭",ok:"klayn",tr:"küçük",sd:"Die Katze ist klein.",so:"di katse ist klayn",st:"Kedi küçük."},
+  {de:"schnell",emo:"⚡",ok:"şnel",tr:"hızlı",sd:"Das Auto ist schnell.",so:"das auto ist şnel",st:"Araba hızlı."},
+  {de:"langsam",emo:"🐌",ok:"langzaam",tr:"yavaş",sd:"Die Schnecke ist langsam.",so:"di şneke ist langzaam",st:"Salyangoz yavaş."},
+  {de:"gut",emo:"👍",ok:"guut",tr:"iyi",sd:"Das Essen ist gut.",so:"das esen ist guut",st:"Yemek iyi."},
+  {de:"schlecht",emo:"👎",ok:"şleht",tr:"kötü",sd:"Das Wetter ist schlecht.",so:"das veta ist şleht",st:"Hava kötü."},
+  {de:"schön",emo:"🌸",ok:"şöön",tr:"güzel",sd:"Die Blume ist schön.",so:"di blume ist şöön",st:"Çiçek güzel."},
+  {de:"neu",emo:"🆕",ok:"noy",tr:"yeni",sd:"Mein Handy ist neu.",so:"mayn hendi ist noy",st:"Telefonum yeni."},
+  {de:"alt",emo:"👴",ok:"alt",tr:"eski / yaşlı",sd:"Das Haus ist alt.",so:"das haus ist alt",st:"Ev eski."},
+  {de:"jung",emo:"🧒",ok:"yung",tr:"genç",sd:"Mein Bruder ist jung.",so:"mayn bruda ist yung",st:"Erkek kardeşim genç."},
+  {de:"glücklich",emo:"😊",ok:"glükliş",tr:"mutlu",sd:"Ich bin glücklich.",so:"iş bin glükliş",st:"Mutluyum."},
+  {de:"traurig",emo:"😢",ok:"traauriş",tr:"üzgün",sd:"Sie ist traurig.",so:"zi ist traauriş",st:"O üzgün."},
+  {de:"müde",emo:"😴",ok:"müüde",tr:"yorgun",sd:"Ich bin müde.",so:"iş bin müüde",st:"Yorgunum."},
+  {de:"hungrig",emo:"🍽️",ok:"hungriş",tr:"aç",sd:"Der Junge ist hungrig.",so:"dea yunge ist hungriş",st:"Çocuk aç."},
+  {de:"durstig",emo:"🥵",ok:"durstiş",tr:"susamış",sd:"Ich bin durstig.",so:"iş bin durstiş",st:"Susadım."},
+  {de:"warm",emo:"☕",ok:"varm",tr:"sıcak (ılık)",sd:"Der Tee ist warm.",so:"dea tee ist varm",st:"Çay sıcak."},
+  {de:"kalt",emo:"❄️",ok:"kalt",tr:"soğuk",sd:"Das Wasser ist kalt.",so:"das vasa ist kalt",st:"Su soğuk."},
+  {de:"heiß",emo:"🔥",ok:"hays",tr:"çok sıcak",sd:"Die Sonne ist heiß.",so:"di zone ist hays",st:"Güneş çok sıcak."},
+  {de:"leicht",emo:"🪶",ok:"layht",tr:"kolay / hafif",sd:"Die Aufgabe ist leicht.",so:"di aufgaabe ist layht",st:"Görev kolay."},
+  {de:"schwer",emo:"🏋️",ok:"şveea",tr:"zor / ağır",sd:"Die Tasche ist schwer.",so:"di taşe ist şveea",st:"Çanta ağır."},
+  {de:"lang",emo:"📏",ok:"lang",tr:"uzun",sd:"Der Weg ist lang.",so:"dea veek ist lang",st:"Yol uzun."},
+  {de:"kurz",emo:"✂️",ok:"kurts",tr:"kısa",sd:"Der Film ist kurz.",so:"dea film ist kurts",st:"Film kısa."},
+  {de:"hoch",emo:"⛰️",ok:"hoh",tr:"yüksek",sd:"Der Berg ist hoch.",so:"dea berg ist hoh",st:"Dağ yüksek."},
+  {de:"lustig",emo:"🤡",ok:"lustiş",tr:"komik / eğlenceli",sd:"Der Clown ist lustig.",so:"dea klaun ist lustiş",st:"Palyaço komik."},
+  {de:"wichtig",emo:"❗",ok:"vihtiş",tr:"önemli",sd:"Deutsch ist wichtig.",so:"doyç ist vihtiş",st:"Almanca önemli."},
+  {de:"schwierig",emo:"🧩",ok:"şviiriş",tr:"zor",sd:"Die Aufgabe ist schwierig.",so:"di aufgaabe ist şviiriş",st:"Görev zor."},
+  {de:"einfach",emo:"👌",ok:"aynfah",tr:"kolay / basit",sd:"Das ist einfach.",so:"das ist aynfah",st:"Bu kolay."},
+  {de:"billig",emo:"🪙",ok:"biliş",tr:"ucuz",sd:"Das Handy ist billig.",so:"das hendi ist biliş",st:"Telefon ucuz."},
+  {de:"teuer",emo:"💰",ok:"toya",tr:"pahalı",sd:"Das Auto ist teuer.",so:"das auto ist toya",st:"Araba pahalı."},
+  {de:"sauber",emo:"✨",ok:"zauba",tr:"temiz",sd:"Das Zimmer ist sauber.",so:"das tsima ist zauba",st:"Oda temiz."},
+  {de:"schmutzig",emo:"🧦",ok:"şmutsiş",tr:"kirli",sd:"Die Schuhe sind schmutzig.",so:"di şuue zint şmutsiş",st:"Ayakkabılar kirli."},
+  {de:"voll",emo:"🥛",ok:"fol",tr:"dolu",sd:"Das Glas ist voll.",so:"das glaas ist fol",st:"Bardak dolu."},
+  {de:"leer",emo:"🫙",ok:"leea",tr:"boş",sd:"Die Flasche ist leer.",so:"di flaşe ist leea",st:"Şişe boş."},
+  {de:"reich",emo:"🤑",ok:"rayh",tr:"zengin",sd:"Er ist reich.",so:"ea ist rayh",st:"O zengin."},
+  {de:"arm",emo:"🥲",ok:"arm",tr:"fakir",sd:"Die Familie ist arm.",so:"di familye ist arm",st:"Aile fakir."},
+  {de:"stark",emo:"💪",ok:"ştark",tr:"güçlü",sd:"Der Mann ist stark.",so:"dea man ist ştark",st:"Adam güçlü."},
+  {de:"schwach",emo:"🫠",ok:"şvah",tr:"zayıf / güçsüz",sd:"Ich fühle mich schwach.",so:"iş füüle miş şvah",st:"Kendimi güçsüz hissediyorum."},
+  {de:"laut",emo:"🔊",ok:"laut",tr:"gürültülü / sesli",sd:"Die Musik ist laut.",so:"di muzik ist laut",st:"Müzik sesli."},
+  {de:"leise",emo:"🤫",ok:"layze",tr:"sessiz",sd:"Sei bitte leise.",so:"zay bite layze",st:"Lütfen sessiz ol."},
+  {de:"hell",emo:"💡",ok:"hel",tr:"aydınlık",sd:"Das Zimmer ist hell.",so:"das tsima ist hel",st:"Oda aydınlık."},
+  {de:"dunkel",emo:"🌑",ok:"dunkel",tr:"karanlık",sd:"Draußen ist es dunkel.",so:"drausen ist es dunkel",st:"Dışarısı karanlık."},
+  {de:"nah",emo:"📍",ok:"naa",tr:"yakın",sd:"Die Schule ist nah.",so:"di şuule ist naa",st:"Okul yakın."},
+  {de:"weit",emo:"🛣️",ok:"vayt",tr:"uzak",sd:"Der Weg ist weit.",so:"dea veek ist vayt",st:"Yol uzak."},
+  {de:"dick",emo:"📚",ok:"dik",tr:"kalın / şişman",sd:"Das Buch ist dick.",so:"das buh ist dik",st:"Kitap kalın."},
+  {de:"dünn",emo:"📄",ok:"dün",tr:"ince",sd:"Das Eis ist dünn.",so:"das ays ist dün",st:"Buz ince."},
+  {de:"nett",emo:"😊",ok:"net",tr:"kibar / hoş",sd:"Sie ist sehr nett.",so:"zi ist zeea net",st:"O çok kibar."},
+  {de:"böse",emo:"😠",ok:"bööze",tr:"kızgın / kötü",sd:"Der Hund ist böse.",so:"dea hunt ist bööze",st:"Köpek kızgın."},
+  {de:"freundlich",emo:"🤝",ok:"froyntliş",tr:"arkadaş canlısı",sd:"Der Lehrer ist freundlich.",so:"dea leera ist froyntliş",st:"Öğretmen arkadaş canlısı."},
+  {de:"gesund",emo:"🍏",ok:"gezunt",tr:"sağlıklı",sd:"Obst ist gesund.",so:"opst ist gezunt",st:"Meyve sağlıklı."},
+  {de:"krank",emo:"🤒",ok:"krank",tr:"hasta",sd:"Ich bin krank.",so:"iş bin krank",st:"Hastayım."},
+  {de:"tief",emo:"🌊",ok:"tiif",tr:"derin",sd:"Der See ist tief.",so:"dea zee ist tiif",st:"Göl derin."},
+  {de:"breit",emo:"↔️",ok:"brayt",tr:"geniş",sd:"Die Straße ist breit.",so:"di ştraase ist brayt",st:"Yol geniş."},
+  {de:"schmal",emo:"↕️",ok:"şmaal",tr:"dar",sd:"Der Weg ist schmal.",so:"dea veek ist şmaal",st:"Yol dar."},
+  {de:"rund",emo:"⚽",ok:"runt",tr:"yuvarlak",sd:"Der Ball ist rund.",so:"dea bal ist runt",st:"Top yuvarlak."},
+  {de:"weich",emo:"🛏️",ok:"vayh",tr:"yumuşak",sd:"Das Kissen ist weich.",so:"das kisen ist vayh",st:"Yastık yumuşak."},
+  {de:"hart",emo:"🪨",ok:"hart",tr:"sert",sd:"Der Stein ist hart.",so:"dea ştayn ist hart",st:"Taş sert."},
+  {de:"nass",emo:"💦",ok:"nas",tr:"ıslak",sd:"Meine Jacke ist nass.",so:"mayne yake ist nas",st:"Ceketim ıslak."},
+  {de:"trocken",emo:"🏜️",ok:"troken",tr:"kuru",sd:"Das Handtuch ist trocken.",so:"das hanttuuh ist troken",st:"Havlu kuru."},
+  {de:"süß",emo:"🍬",ok:"züüs",tr:"tatlı",sd:"Der Kuchen ist süß.",so:"dea kuuhen ist züüs",st:"Pasta tatlı."},
+  {de:"sauer",emo:"🍋",ok:"zaua",tr:"ekşi",sd:"Die Zitrone ist sauer.",so:"di tsitroone ist zaua",st:"Limon ekşi."},
+  {de:"salzig",emo:"🧂",ok:"zaltsiş",tr:"tuzlu",sd:"Die Suppe ist salzig.",so:"di zupe ist zaltsiş",st:"Çorba tuzlu."},
+  {de:"scharf",emo:"🌶️",ok:"şarf",tr:"acı (baharatlı) / keskin",sd:"Das Essen ist scharf.",so:"das esen ist şarf",st:"Yemek acı."},
+  {de:"frisch",emo:"🥬",ok:"friş",tr:"taze",sd:"Das Brot ist frisch.",so:"das broot ist friş",st:"Ekmek taze."},
+  {de:"lecker",emo:"😋",ok:"leka",tr:"lezzetli",sd:"Die Pizza ist lecker.",so:"di pitsa ist leka",st:"Pizza lezzetli."},
+  {de:"wach",emo:"👁️",ok:"vah",tr:"uyanık",sd:"Ich bin schon wach.",so:"iş bin şon vah",st:"Çoktan uyanığım."},
+  {de:"fleißig",emo:"📚",ok:"flaysiş",tr:"çalışkan",sd:"Sie ist sehr fleißig.",so:"zi ist zeea flaysiş",st:"O çok çalışkan."},
+  {de:"faul",emo:"🦥",ok:"faul",tr:"tembel",sd:"Die Katze ist faul.",so:"di katse ist faul",st:"Kedi tembel."},
+  {de:"ehrlich",emo:"🤝",ok:"eerliş",tr:"dürüst",sd:"Mein Freund ist ehrlich.",so:"mayn froynt ist eerliş",st:"Arkadaşım dürüst."},
+  {de:"höflich",emo:"🙇",ok:"hööfliş",tr:"nazik / kibar",sd:"Der Kellner ist höflich.",so:"dea kelna ist hööfliş",st:"Garson kibar."},
+  {de:"mutig",emo:"🦁",ok:"muutiş",tr:"cesur",sd:"Der Junge ist mutig.",so:"dea yunge ist muutiş",st:"Çocuk cesur."},
+  {de:"ruhig",emo:"😌",ok:"ruuiş",tr:"sakin",sd:"Das Baby ist ruhig.",so:"das beybi ist ruuiş",st:"Bebek sakin."},
+  {de:"nervös",emo:"😬",ok:"nervöös",tr:"gergin",sd:"Ich bin vor der Prüfung nervös.",so:"iş bin for dea prüüfung nervöös",st:"Sınavdan önce gerginim."},
+  {de:"wütend",emo:"😡",ok:"vüütent",tr:"öfkeli / kızgın",sd:"Papa ist wütend.",so:"papa ist vüütent",st:"Babam öfkeli."},
+  {de:"froh",emo:"😃",ok:"froo",tr:"sevinçli",sd:"Ich bin froh.",so:"iş bin froo",st:"Sevinçliyim."},
+  {de:"langweilig",emo:"🥱",ok:"langvayliş",tr:"sıkıcı",sd:"Der Film ist langweilig.",so:"dea film ist langvayliş",st:"Film sıkıcı."},
+  {de:"interessant",emo:"🤓",ok:"interesant",tr:"ilginç / ilgi çekici",sd:"Das Buch ist interessant.",so:"das buh ist interesant",st:"Kitap ilginç."},
+  {de:"berühmt",emo:"🌟",ok:"berüümt",tr:"ünlü",sd:"Der Sänger ist berühmt.",so:"dea zenga ist berüümt",st:"Şarkıcı ünlü."},
+  {de:"gefährlich",emo:"⚠️",ok:"gefeerliş",tr:"tehlikeli",sd:"Feuer ist gefährlich.",so:"foya ist gefeerliş",st:"Ateş tehlikeli."},
+  {de:"sicher",emo:"🔒",ok:"ziha",tr:"güvenli / emin",sd:"Hier ist es sicher.",so:"hiia ist es ziha",st:"Burası güvenli."},
+  {de:"fertig",emo:"✅",ok:"fertiş",tr:"hazır / bitmiş",sd:"Ich bin fertig.",so:"iş bin fertiş",st:"Hazırım / Bitti."},
+  {de:"offen",emo:"🚪",ok:"ofen",tr:"açık",sd:"Das Fenster ist offen.",so:"das fensta ist ofen",st:"Pencere açık."},
+  {de:"richtig",emo:"✔️",ok:"rihtiş",tr:"doğru",sd:"Die Antwort ist richtig.",so:"di antvort ist rihtiş",st:"Cevap doğru."},
+  {de:"falsch",emo:"❌",ok:"falş",tr:"yanlış",sd:"Die Antwort ist falsch.",so:"di antvort ist falş",st:"Cevap yanlış."},
+  {de:"gleich",emo:"🟰",ok:"glayh",tr:"aynı / eşit",sd:"Wir sind gleich alt.",so:"via zint glayh alt",st:"Aynı yaştayız."},
+  {de:"verschieden",emo:"🎨",ok:"ferşiiden",tr:"farklı / çeşitli",sd:"Die Farben sind verschieden.",so:"di farben zint ferşiiden",st:"Renkler farklı."},
+  {de:"ganz",emo:"🍰",ok:"gants",tr:"bütün / tüm",sd:"Ich esse den ganzen Kuchen.",so:"iş ese den gantsen kuuhen",st:"Bütün pastayı yiyorum."},
+  {de:"halb",emo:"🌓",ok:"halp",tr:"yarım",sd:"Ich esse einen halben Apfel.",so:"iş ese aynen halben apfel",st:"Yarım elma yiyorum."},
+  {de:"flach",emo:"🛝",ok:"flah",tr:"düz / sığ",sd:"Das Wasser ist flach.",so:"das vasa ist flah",st:"Su sığ."},
+  {de:"glatt",emo:"🧊",ok:"glat",tr:"kaygan / düz",sd:"Das Eis ist glatt.",so:"das ays ist glat",st:"Buz kaygan."},
+  {de:"bunt",emo:"🌈",ok:"bunt",tr:"rengârenk",sd:"Der Ballon ist bunt.",so:"dea balon ist bunt",st:"Balon rengârenk."},
+  {de:"hübsch",emo:"🌷",ok:"hüpş",tr:"şirin / güzel",sd:"Das Kleid ist hübsch.",so:"das klayt ist hüpş",st:"Elbise güzel."},
+  {de:"hässlich",emo:"👹",ok:"hesliş",tr:"çirkin",sd:"Das Monster ist hässlich.",so:"das monsta ist hesliş",st:"Canavar çirkin."},
+  {de:"klug",emo:"🦉",ok:"kluuk",tr:"akıllı / zeki",sd:"Die Eule ist klug.",so:"di oyle ist kluuk",st:"Baykuş akıllı."},
+  {de:"dumm",emo:"🙃",ok:"dum",tr:"aptalca / akılsız",sd:"Das war eine dumme Idee.",so:"das vaar ayne dume idee",st:"Bu aptalca bir fikirdi."},
+  {de:"modern",emo:"🏢",ok:"modern",tr:"modern",sd:"Das Haus ist modern.",so:"das haus ist modern",st:"Ev modern."},
+  {de:"pünktlich",emo:"⏱️",ok:"pünktliş",tr:"dakik",sd:"Der Bus ist pünktlich.",so:"dea bus ist pünktliş",st:"Otobüs dakik."},
+  {de:"neugierig",emo:"🧐",ok:"noygiiriş",tr:"meraklı",sd:"Das Kind ist neugierig.",so:"das kint ist noygiiriş",st:"Çocuk meraklı."},
+  {de:"satt",emo:"🍽️",ok:"zat",tr:"tok (doymuş)",sd:"Ich bin satt.",so:"iş bin zat",st:"Doydum / Tokum."},
+  {de:"eng",emo:"👖",ok:"eng",tr:"dar (sıkı)",sd:"Die Hose ist eng.",so:"di hooze ist eng",st:"Pantolon dar."},
+  {de:"wunderbar",emo:"✨",ok:"vundabaar",tr:"harika",sd:"Das Wetter ist wunderbar.",so:"das veta ist vundabaar",st:"Hava harika."},
+  {de:"schüchtern",emo:"🙈",ok:"şühtern",tr:"utangaç",sd:"Mein Bruder ist schüchtern.",so:"mayn bruuda ist şühtern",st:"Erkek kardeşim utangaç."},
+  {de:"stolz",emo:"🦁",ok:"ştolts",tr:"gururlu",sd:"Ich bin stolz auf dich.",so:"iş bin ştolts auf diş",st:"Seninle gurur duyuyorum."},
+  {de:"aufgeregt",emo:"🤩",ok:"aufgereekt",tr:"heyecanlı",sd:"Ich bin sehr aufgeregt.",so:"iş bin zeea aufgereekt",st:"Çok heyecanlıyım."},
+  {de:"zufrieden",emo:"😌",ok:"tsufriiden",tr:"memnun",sd:"Die Lehrerin ist zufrieden.",so:"di leererin ist tsufriiden",st:"Öğretmen memnun."},
+  {de:"ängstlich",emo:"😨",ok:"engstlih",tr:"korkak, ürkek",sd:"Die Katze ist ängstlich.",so:"di katse ist engstlih",st:"Kedi ürkek."},
+  {de:"überrascht",emo:"😮",ok:"üübaraşt",tr:"şaşırmış",sd:"Ich bin überrascht!",so:"iş bin üübaraşt",st:"Şaşırdım!"},
+  {de:"einsam",emo:"🌧️",ok:"aynzaam",tr:"yalnız (kimsesiz hisseden)",sd:"Der alte Mann ist einsam.",so:"dea alte man ist aynzaam",st:"Yaşlı adam yalnız."},
+  {de:"allein",emo:"🧍",ok:"alayn",tr:"tek başına",sd:"Ich bin allein zu Hause.",so:"iş bin alayn tsu hauze",st:"Evde tek başımayım."},
+  {de:"beliebt",emo:"⭐",ok:"beliipt",tr:"sevilen, popüler",sd:"Das Spiel ist sehr beliebt.",so:"das şpiil ist zeea beliipt",st:"Bu oyun çok sevilir."},
+  {de:"kreativ",emo:"🎨",ok:"kreatiif",tr:"yaratıcı",sd:"Meine Schwester ist kreativ.",so:"mayne şvesta ist kreatiif",st:"Kız kardeşim yaratıcı."},
+  {de:"sportlich",emo:"🏅",ok:"şportlih",tr:"sportif",sd:"Mein Vater ist sportlich.",so:"mayn faata ist şportlih",st:"Babam sportif."},
+  {de:"geduldig",emo:"🧘",ok:"geduldih",tr:"sabırlı",sd:"Die Oma ist geduldig.",so:"di ooma ist geduldih",st:"Büyükanne sabırlı."},
+  {de:"ungeduldig",emo:"⏱️",ok:"ungeduldih",tr:"sabırsız",sd:"Das Kind ist ungeduldig.",so:"das kint ist ungeduldih",st:"Çocuk sabırsız."},
+  {de:"hilfsbereit",emo:"🤝",ok:"hilfsberayt",tr:"yardımsever",sd:"Mein Freund ist hilfsbereit.",so:"mayn froynt ist hilfsberayt",st:"Arkadaşım yardımsever."},
+  {de:"frech",emo:"😜",ok:"freh",tr:"yaramaz, arsız",sd:"Der Junge ist frech.",so:"dea yunge ist freh",st:"Oğlan yaramaz."},
+  {de:"lieb",emo:"💗",ok:"liip",tr:"tatlı, sevimli",sd:"Mein Hund ist lieb.",so:"mayn hunt ist liip",st:"Köpeğim çok tatlı."},
+  {de:"brav",emo:"😇",ok:"braaf",tr:"uslu",sd:"Die Kinder sind brav.",so:"di kinda zint braaf",st:"Çocuklar uslu."},
+  {de:"fröhlich",emo:"😁",ok:"fröölih",tr:"neşeli",sd:"Das Mädchen ist fröhlich.",so:"das meethen ist fröölih",st:"Kız neşeli."},
+  {de:"ordentlich",emo:"🗂️",ok:"ordentlih",tr:"düzenli",sd:"Mein Zimmer ist ordentlich.",so:"mayn tsima ist ordentlih",st:"Odam düzenli."},
+  {de:"unordentlich",emo:"🌀",ok:"unordentlih",tr:"dağınık",sd:"Der Schrank ist unordentlich.",so:"dea şrank ist unordentlih",st:"Dolap dağınık."},
+  {de:"gemütlich",emo:"🛋️",ok:"gemüütlih",tr:"rahat, sıcacık (ortam)",sd:"Das Sofa ist gemütlich.",so:"das zoofa ist gemüütlih",st:"Kanepe çok rahat."},
+  {de:"bequem",emo:"🩴",ok:"bekveem",tr:"rahat (giysi, ayakkabı)",sd:"Die Schuhe sind bequem.",so:"di şuu-e zint bekveem",st:"Ayakkabılar rahat."},
+  {de:"kaputt",emo:"💥",ok:"kaput",tr:"bozuk, kırık",sd:"Mein Handy ist kaputt.",so:"mayn hendi ist kaput",st:"Telefonum bozuk."},
+  {de:"günstig",emo:"🏷️",ok:"günstih",tr:"uygun fiyatlı",sd:"Das T-Shirt ist günstig.",so:"das tii-şört ist günstih",st:"Tişört uygun fiyatlı."},
+  {de:"kostenlos",emo:"🆓",ok:"kostenloos",tr:"bedava",sd:"Der Eintritt ist kostenlos.",so:"dea ayntrit ist kostenloos",st:"Giriş bedava."},
+  {de:"fremd",emo:"🧳",ok:"fremt",tr:"yabancı",sd:"Ich bin hier fremd.",so:"iş bin hiia fremt",st:"Ben buranın yabancısıyım."},
+  {de:"möglich",emo:"✅",ok:"mööglih",tr:"mümkün",sd:"Das ist möglich.",so:"das ist mööglih",st:"Bu mümkün."},
+  {de:"unmöglich",emo:"⛔",ok:"unmööglih",tr:"imkânsız",sd:"Das ist unmöglich!",so:"das ist unmööglih",st:"Bu imkânsız!"},
+  {de:"normal",emo:"😐",ok:"normaal",tr:"normal",sd:"Das ist ganz normal.",so:"das ist gants normaal",st:"Bu çok normal."},
+  {de:"komisch",emo:"🤨",ok:"koomiş",tr:"tuhaf, garip",sd:"Das Essen schmeckt komisch.",so:"das esen şmekt koomiş",st:"Yemeğin tadı tuhaf."},
+  {de:"spannend",emo:"📚",ok:"şpanent",tr:"sürükleyici, heyecanlı",sd:"Das Buch ist spannend.",so:"das buuh ist şpanent",st:"Kitap çok sürükleyici."},
+  {de:"gruselig",emo:"👻",ok:"gruuzelih",tr:"ürkütücü",sd:"Der Film ist gruselig.",so:"dea film ist gruuzelih",st:"Film ürkütücü."},
+  {de:"still",emo:"🤐",ok:"ştil",tr:"sessiz",sd:"Sei bitte still!",so:"zay bite ştil",st:"Lütfen sessiz ol!"},
+  {de:"fit",emo:"🏋️",ok:"fit",tr:"formda, zinde",sd:"Ich bin fit.",so:"iş bin fit",st:"Formdayım."},
+  {de:"verletzt",emo:"🩹",ok:"ferletst",tr:"yaralı",sd:"Der Vogel ist verletzt.",so:"dea foogel ist ferletst",st:"Kuş yaralı."},
+  {de:"bereit",emo:"🚦",ok:"berayt",tr:"hazır",sd:"Bist du bereit?",so:"bist du berayt",st:"Hazır mısın?"},
+  {de:"wild",emo:"🐯",ok:"vilt",tr:"vahşi",sd:"Der Tiger ist wild.",so:"dea tiiga ist vilt",st:"Kaplan vahşi."},
+  {de:"zahm",emo:"🐑",ok:"tsaam",tr:"evcil, uysal",sd:"Das Schaf ist zahm.",so:"das şaaf ist tsaam",st:"Koyun uysal."},
+  {de:"kühl",emo:"🧊",ok:"küül",tr:"serin",sd:"Das Wasser ist kühl.",so:"das vasa ist küül",st:"Su serin."},
+  {de:"rot",emo:"🔴",ok:"root",tr:"kırmızı",sd:"Die Tomate ist rot.",so:"di tomaate ist root",st:"Domates kırmızı."},
+  {de:"blau",emo:"🔵",ok:"blau",tr:"mavi",sd:"Der Himmel ist blau.",so:"dea himel ist blau",st:"Gökyüzü mavi."},
+  {de:"grün",emo:"🟢",ok:"grüün",tr:"yeşil",sd:"Das Gras ist grün.",so:"das graas ist grüün",st:"Çimen yeşil."},
+  {de:"gelb",emo:"🟡",ok:"gelp",tr:"sarı",sd:"Die Banane ist gelb.",so:"di banaane ist gelp",st:"Muz sarı."},
+  {de:"schwarz",emo:"⚫",ok:"şvarts",tr:"siyah",sd:"Die Katze ist schwarz.",so:"di katse ist şvarts",st:"Kedi siyah."},
+  {de:"weiß",emo:"⚪",ok:"vays",tr:"beyaz",sd:"Der Schnee ist weiß.",so:"dea şnee ist vays",st:"Kar beyaz."},
+  {de:"rosa",emo:"🩷",ok:"rooza",tr:"pembe",sd:"Mein Kleid ist rosa.",so:"mayn klayt ist rooza",st:"Elbisem pembe."},
+  {de:"lila",emo:"🟣",ok:"liila",tr:"mor",sd:"Die Blume ist lila.",so:"di bluume ist liila",st:"Çiçek mor."},
+  {de:"braun",emo:"🟤",ok:"braun",tr:"kahverengi",sd:"Der Bär ist braun.",so:"dea beea ist braun",st:"Ayı kahverengi."},
+  {de:"grau",emo:"🩶",ok:"grau",tr:"gri",sd:"Die Maus ist grau.",so:"di maus ist grau",st:"Fare gri."},
+  {de:"orange",emo:"🟠",ok:"oranj",tr:"turuncu",sd:"Der Kürbis ist orange.",so:"dea kürbis ist oranj",st:"Balkabağı turuncu."}
+];
+
+/* ---------- VERİ: der/die/das (İsimler + cinsiyet) -------------------- */
+const NOUNS = [
+  {w:"Hund",art:"der",tr:"köpek",emo:"🐶"},{w:"Katze",art:"die",tr:"kedi",emo:"🐱"},{w:"Buch",art:"das",tr:"kitap",emo:"📖"},
+  {w:"Tisch",art:"der",tr:"masa",emo:"🍽️"},{w:"Tür",art:"die",tr:"kapı",emo:"🚪"},{w:"Fenster",art:"das",tr:"pencere",emo:"🪟"},
+  {w:"Apfel",art:"der",tr:"elma",emo:"🍎"},{w:"Banane",art:"die",tr:"muz",emo:"🍌"},{w:"Wasser",art:"das",tr:"su",emo:"💧"},
+  {w:"Ball",art:"der",tr:"top",emo:"⚽"},{w:"Schule",art:"die",tr:"okul",emo:"🏫"},{w:"Kind",art:"das",tr:"çocuk",emo:"🧒"},
+  {w:"Vater",art:"der",tr:"baba",emo:"👨"},{w:"Mutter",art:"die",tr:"anne",emo:"👩"},{w:"Haus",art:"das",tr:"ev",emo:"🏠"},
+  {w:"Stuhl",art:"der",tr:"sandalye",emo:"🪑"},{w:"Blume",art:"die",tr:"çiçek",emo:"🌸"},{w:"Auto",art:"das",tr:"araba",emo:"🚗"},
+  {w:"Baum",art:"der",tr:"ağaç",emo:"🌳"},{w:"Sonne",art:"die",tr:"güneş",emo:"☀️"},{w:"Bett",art:"das",tr:"yatak",emo:"🛏️"},
+  {w:"Hut",art:"der",tr:"şapka",emo:"🎩"},{w:"Hand",art:"die",tr:"el",emo:"✋"},{w:"Auge",art:"das",tr:"göz",emo:"👁️"},
+  {w:"Fuß",art:"der",tr:"ayak",emo:"🦶"},{w:"Nase",art:"die",tr:"burun",emo:"👃"},{w:"Ohr",art:"das",tr:"kulak",emo:"👂"},
+  {w:"Freund",art:"der",tr:"arkadaş",emo:"🧑‍🤝‍🧑"},{w:"Milch",art:"die",tr:"süt",emo:"🥛"},{w:"Ei",art:"das",tr:"yumurta",emo:"🥚"},
+  {w:"Mann",art:"der",tr:"adam",emo:"👨"},{w:"Frau",art:"die",tr:"kadın",emo:"👩"},{w:"Mädchen",art:"das",tr:"kız çocuk",emo:"👧"},
+  {w:"Junge",art:"der",tr:"erkek çocuk",emo:"👦"},{w:"Oma",art:"die",tr:"nine",emo:"👵"},{w:"Brot",art:"das",tr:"ekmek",emo:"🍞"},
+  {w:"Tag",art:"der",tr:"gün",emo:"📆"},{w:"Uhr",art:"die",tr:"saat",emo:"⏰"},{w:"Zimmer",art:"das",tr:"oda",emo:"🛋️"},
+  {w:"Bus",art:"der",tr:"otobüs",emo:"🚌"},{w:"Stadt",art:"die",tr:"şehir",emo:"🏙️"},{w:"Fahrrad",art:"das",tr:"bisiklet",emo:"🚲"},
+  {w:"Zug",art:"der",tr:"tren",emo:"🚆"},{w:"Straße",art:"die",tr:"sokak",emo:"🛣️"},{w:"Pferd",art:"das",tr:"at",emo:"🐴"},
+  {w:"Fisch",art:"der",tr:"balık",emo:"🐟"},{w:"Nacht",art:"die",tr:"gece",emo:"🌙"},{w:"Bein",art:"das",tr:"bacak",emo:"🦵"},
+  {w:"Vogel",art:"der",tr:"kuş",emo:"🐦"},{w:"Suppe",art:"die",tr:"çorba",emo:"🍲"},{w:"Jahr",art:"das",tr:"yıl",emo:"📅"},
+  {w:"Berg",art:"der",tr:"dağ",emo:"⛰️"},{w:"Jacke",art:"die",tr:"ceket",emo:"🧥"},{w:"Spiel",art:"das",tr:"oyun",emo:"🎮"},
+  {w:"Schuh",art:"der",tr:"ayakkabı",emo:"👟"},{w:"Hose",art:"die",tr:"pantolon",emo:"👖"},
+  {w:"Tee",art:"der",tr:"çay",emo:"🍵"},{w:"Maus",art:"die",tr:"fare",emo:"🐭"},
+  {w:"Regen",art:"der",tr:"yağmur",emo:"🌧️"},
+  {w:"Onkel",art:"der",tr:"amca / dayı",emo:"👨"},{w:"Tante",art:"die",tr:"teyze / hala",emo:"👩"},{w:"Glas",art:"das",tr:"bardak",emo:"🥛"},
+  {w:"Sohn",art:"der",tr:"oğul",emo:"👦"},{w:"Tochter",art:"die",tr:"kız evlat",emo:"👧"},{w:"Messer",art:"das",tr:"bıçak",emo:"🔪"},
+  {w:"Teller",art:"der",tr:"tabak",emo:"🍽️"},{w:"Gabel",art:"die",tr:"çatal",emo:"🍴"},{w:"Telefon",art:"das",tr:"telefon",emo:"☎️"},
+  {w:"Computer",art:"der",tr:"bilgisayar",emo:"💻"},{w:"Lampe",art:"die",tr:"lamba",emo:"💡"},{w:"Flugzeug",art:"das",tr:"uçak",emo:"✈️"},
+  {w:"Schlüssel",art:"der",tr:"anahtar",emo:"🔑"},{w:"Küche",art:"die",tr:"mutfak",emo:"🍳"},{w:"Meer",art:"das",tr:"deniz",emo:"🌊"},
+  {w:"Wald",art:"der",tr:"orman",emo:"🌲"},{w:"Wolke",art:"die",tr:"bulut",emo:"☁️"},{w:"Feuer",art:"das",tr:"ateş",emo:"🔥"},
+  {w:"See",art:"der",tr:"göl",emo:"🏞️"},{w:"Insel",art:"die",tr:"ada",emo:"🏝️"},{w:"Herz",art:"das",tr:"kalp",emo:"❤️"},
+  {w:"Mond",art:"der",tr:"ay (gökyüzü)",emo:"🌙"},{w:"Kuh",art:"die",tr:"inek",emo:"🐮"},{w:"Geld",art:"das",tr:"para",emo:"💶"},
+  {w:"Stern",art:"der",tr:"yıldız",emo:"⭐"},{w:"Ente",art:"die",tr:"ördek",emo:"🦆"},
+  {w:"Löwe",art:"der",tr:"aslan",emo:"🦁"},{w:"Zeitung",art:"die",tr:"gazete",emo:"📰"},
+  {w:"Bär",art:"der",tr:"ayı",emo:"🐻"},{w:"Kaffee",art:"der",tr:"kahve",emo:"☕"},
+  {w:"Kopf",art:"der",tr:"baş / kafa",emo:"🙂"},{w:"Gesicht",art:"das",tr:"yüz",emo:"😀"},{w:"Arm",art:"der",tr:"kol",emo:"💪"},
+  {w:"Finger",art:"der",tr:"parmak",emo:"☝️"},{w:"Mund",art:"der",tr:"ağız",emo:"👄"},{w:"Zahn",art:"der",tr:"diş",emo:"🦷"},
+  {w:"Bauch",art:"der",tr:"karın",emo:"🫃"},{w:"Knie",art:"das",tr:"diz",emo:"🦵"},{w:"Haar",art:"das",tr:"saç",emo:"💇"},
+  {w:"Kuchen",art:"der",tr:"kek / pasta",emo:"🍰"},{w:"Schokolade",art:"die",tr:"çikolata",emo:"🍫"},{w:"Saft",art:"der",tr:"meyve suyu",emo:"🧃"},
+  {w:"Käse",art:"der",tr:"peynir",emo:"🧀"},{w:"Fleisch",art:"das",tr:"et",emo:"🍖"},{w:"Obst",art:"das",tr:"meyve",emo:"🍇"},
+  {w:"Gemüse",art:"das",tr:"sebze",emo:"🥦"},{w:"Tomate",art:"die",tr:"domates",emo:"🍅"},{w:"Kartoffel",art:"die",tr:"patates",emo:"🥔"},
+  {w:"Zucker",art:"der",tr:"şeker",emo:"🍬"},{w:"Schwester",art:"die",tr:"kız kardeş",emo:"👧"},{w:"Bruder",art:"der",tr:"erkek kardeş",emo:"👦"},
+  {w:"Opa",art:"der",tr:"dede",emo:"👴"},{w:"Lehrer",art:"der",tr:"öğretmen (erkek)",emo:"👨‍🏫"},{w:"Lehrerin",art:"die",tr:"öğretmen (kadın)",emo:"👩‍🏫"},
+  {w:"Arzt",art:"der",tr:"doktor",emo:"👨‍⚕️"},{w:"Elefant",art:"der",tr:"fil",emo:"🐘"},{w:"Affe",art:"der",tr:"maymun",emo:"🐵"},
+  {w:"Schmetterling",art:"der",tr:"kelebek",emo:"🦋"},{w:"Biene",art:"die",tr:"arı",emo:"🐝"},{w:"Schlange",art:"die",tr:"yılan",emo:"🐍"},
+  {w:"Kaninchen",art:"das",tr:"tavşan",emo:"🐰"},{w:"Schaf",art:"das",tr:"koyun",emo:"🐑"},{w:"Huhn",art:"das",tr:"tavuk",emo:"🐔"},
+  {w:"Schwein",art:"das",tr:"domuz",emo:"🐷"},{w:"Garten",art:"der",tr:"bahçe",emo:"🌼"},{w:"Park",art:"der",tr:"park",emo:"🏞️"},
+  {w:"Bahnhof",art:"der",tr:"tren garı",emo:"🚉"},{w:"Strand",art:"der",tr:"plaj / kumsal",emo:"🏖️"},{w:"Brücke",art:"die",tr:"köprü",emo:"🌉"},
+  {w:"Kirche",art:"die",tr:"kilise",emo:"⛪"},{w:"Krankenhaus",art:"das",tr:"hastane",emo:"🏥"},{w:"Hotel",art:"das",tr:"otel",emo:"🏨"},
+  {w:"Kino",art:"das",tr:"sinema",emo:"🎬"},{w:"Himmel",art:"der",tr:"gökyüzü",emo:"🌌"},{w:"Wind",art:"der",tr:"rüzgâr",emo:"🌬️"},
+  {w:"Schnee",art:"der",tr:"kar",emo:"❄️"},{w:"Zeit",art:"die",tr:"zaman",emo:"⏳"},{w:"Woche",art:"die",tr:"hafta",emo:"🗓️"},
+  {w:"Wetter",art:"das",tr:"hava durumu",emo:"🌦️"},{w:"Geschenk",art:"das",tr:"hediye",emo:"🎁"},
+  {w:"Bleistift",art:"der",tr:"kurşun kalem",emo:"✏️"},{w:"Heft",art:"das",tr:"defter",emo:"📓"},{w:"Tasche",art:"die",tr:"çanta",emo:"👜"},
+  {w:"Rucksack",art:"der",tr:"sırt çantası",emo:"🎒"},{w:"Brille",art:"die",tr:"gözlük",emo:"👓"},{w:"Handy",art:"das",tr:"cep telefonu",emo:"📱"},
+  {w:"Schrank",art:"der",tr:"dolap",emo:"🗄️"},{w:"Sofa",art:"das",tr:"kanepe",emo:"🛋️"},{w:"Spiegel",art:"der",tr:"ayna",emo:"🪞"},
+  {w:"Treppe",art:"die",tr:"merdiven",emo:"🪜"},{w:"Bad",art:"das",tr:"banyo",emo:"🛁"},{w:"Zahnbürste",art:"die",tr:"diş fırçası",emo:"🪥"},
+  {w:"Seife",art:"die",tr:"sabun",emo:"🧼"},{w:"Regenschirm",art:"der",tr:"şemsiye",emo:"☂️"},{w:"Kerze",art:"die",tr:"mum",emo:"🕯️"},
+  {w:"Ring",art:"der",tr:"yüzük",emo:"💍"},{w:"Kleid",art:"das",tr:"elbise",emo:"👗"},{w:"Mütze",art:"die",tr:"bere",emo:"🧢"},
+  {w:"Handschuh",art:"der",tr:"eldiven",emo:"🧤"},{w:"Schal",art:"der",tr:"atkı",emo:"🧣"},{w:"Socke",art:"die",tr:"çorap",emo:"🧦"},
+  {w:"Mantel",art:"der",tr:"palto",emo:"🧥"},{w:"Orange",art:"die",tr:"portakal",emo:"🍊"},{w:"Erdbeere",art:"die",tr:"çilek",emo:"🍓"},
+  {w:"Kissen",art:"das",tr:"yastık",emo:"🛏️"},{w:"Zitrone",art:"die",tr:"limon",emo:"🍋"},{w:"Brötchen",art:"das",tr:"küçük ekmek",emo:"🥖"},
+  {w:"Würstchen",art:"das",tr:"sosis",emo:"🌭"},{w:"Zwiebel",art:"die",tr:"soğan",emo:"🧅"},{w:"Reis",art:"der",tr:"pirinç",emo:"🍚"},
+  {w:"Salz",art:"das",tr:"tuz",emo:"🧂"},{w:"Honig",art:"der",tr:"bal",emo:"🍯"},{w:"Butter",art:"die",tr:"tereyağı",emo:"🧈"},
+  {w:"Eis",art:"das",tr:"dondurma",emo:"🍦"},{w:"Pizza",art:"die",tr:"pizza",emo:"🍕"},{w:"Tiger",art:"der",tr:"kaplan",emo:"🐯"},
+  {w:"Giraffe",art:"die",tr:"zürafa",emo:"🦒"},{w:"Zebra",art:"das",tr:"zebra",emo:"🦓"},{w:"Frosch",art:"der",tr:"kurbağa",emo:"🐸"},
+  {w:"Eule",art:"die",tr:"baykuş",emo:"🦉"},{w:"Igel",art:"der",tr:"kirpi",emo:"🦔"},{w:"Nilpferd",art:"das",tr:"su aygırı",emo:"🦛"},
+  {w:"Schildkröte",art:"die",tr:"kaplumbağa",emo:"🐢"},{w:"Fuchs",art:"der",tr:"tilki",emo:"🦊"},{w:"Bäckerei",art:"die",tr:"fırın (ekmek)",emo:"🥐"},
+  {w:"Apotheke",art:"die",tr:"eczane",emo:"💊"},{w:"Restaurant",art:"das",tr:"restoran",emo:"🍽️"},{w:"Spielplatz",art:"der",tr:"oyun parkı",emo:"🛝"},
+  {w:"Schwimmbad",art:"das",tr:"yüzme havuzu",emo:"🏊"},{w:"Flughafen",art:"der",tr:"havalimanı",emo:"🛫"}
+];
+
+/* ---------- VERİ: Günlük kısa cümleler (Alltagssätze) ---------------- */
+const SATZE = [
+  {de:"Wie geht es dir?",ok:"vi geet es dia",tr:"Nasılsın?",emo:"👋"},
+  {de:"Mir geht es gut.",ok:"mia geet es gut",tr:"İyiyim.",emo:"😊"},
+  {de:"Wie heißt du?",ok:"vi hayst du",tr:"Adın ne?",emo:"🙂"},
+  {de:"Ich heiße Aylin.",ok:"iş hayse aylin",tr:"Benim adım Aylin.",emo:"📛"},
+  {de:"Woher kommst du?",ok:"vohea komst du",tr:"Nerelisin?",emo:"🌍"},
+  {de:"Ich komme aus der Türkei.",ok:"iş kome aus dea türkay",tr:"Türkiye'denim.",emo:"🇹🇷"},
+  {de:"Wie alt bist du?",ok:"vi alt bist du",tr:"Kaç yaşındasın?",emo:"🎂"},
+  {de:"Danke schön!",ok:"danke şöön",tr:"Çok teşekkürler!",emo:"🙏"},
+  {de:"Bitte schön.",ok:"bite şöön",tr:"Rica ederim.",emo:"🤲"},
+  {de:"Entschuldigung!",ok:"entşuldigung",tr:"Affedersiniz / Pardon!",emo:"🙇"},
+  {de:"Ich verstehe nicht.",ok:"iş ferştee-e niht",tr:"Anlamıyorum.",emo:"❓"},
+  {de:"Kannst du das wiederholen?",ok:"kanst du das viderhoolen",tr:"Tekrar eder misin?",emo:"🔁"},
+  {de:"Wie spät ist es?",ok:"vi şpeet ist es",tr:"Saat kaç?",emo:"⏰"},
+  {de:"Ich habe Hunger.",ok:"iş haabe hunga",tr:"Açım.",emo:"🍽️"},
+  {de:"Ich habe Durst.",ok:"iş haabe durst",tr:"Susadım.",emo:"🥤"},
+  {de:"Ich bin müde.",ok:"iş bin müüde",tr:"Yorgunum.",emo:"😴"},
+  {de:"Wo ist die Toilette?",ok:"vo ist di tualete",tr:"Tuvalet nerede?",emo:"🚻"},
+  {de:"Was kostet das?",ok:"vas kostet das",tr:"Bu ne kadar?",emo:"💶"},
+  {de:"Ich möchte einen Kaffee.",ok:"iş möşte aynen kafee",tr:"Bir kahve istiyorum.",emo:"☕"},
+  {de:"Guten Appetit!",ok:"guten apetiit",tr:"Afiyet olsun!",emo:"😋"},
+  {de:"Bis morgen!",ok:"bis morgen",tr:"Yarın görüşürüz!",emo:"👋"},
+  {de:"Ich liebe dich.",ok:"iş liibe diş",tr:"Seni seviyorum.",emo:"❤️"},
+  {de:"Alles Gute!",ok:"ales guute",tr:"İyi şanslar / Her şey gönlünce!",emo:"🍀"},
+  {de:"Ich brauche Hilfe.",ok:"iş brauhe hilfe",tr:"Yardıma ihtiyacım var.",emo:"🆘"},
+  {de:"Schönen Tag noch!",ok:"şöönen taak noh",tr:"İyi günler!",emo:"🌞"},
+  {de:"Guten Morgen!",ok:"guuten morgen",tr:"Günaydın!",emo:"🌅"},
+  {de:"Guten Abend!",ok:"guuten aabent",tr:"İyi akşamlar!",emo:"🌆"},
+  {de:"Gute Nacht!",ok:"guute naht",tr:"İyi geceler!",emo:"🌙"},
+  {de:"Auf Wiedersehen!",ok:"auf viidazeeen",tr:"Hoşça kal / Güle güle!",emo:"👋"},
+  {de:"Tschüss!",ok:"çüs",tr:"Görüşürüz!",emo:"✌️"},
+  {de:"Ja, gern.",ok:"ya gern",tr:"Evet, memnuniyetle.",emo:"😊"},
+  {de:"Nein, danke.",ok:"nayn danke",tr:"Hayır, teşekkürler.",emo:"🙅"},
+  {de:"Vielleicht.",ok:"filayht",tr:"Belki.",emo:"🤔"},
+  {de:"Kein Problem.",ok:"kayn probleem",tr:"Sorun değil.",emo:"👍"},
+  {de:"Ich weiß es nicht.",ok:"iş vays es niht",tr:"Bilmiyorum.",emo:"🤷"},
+  {de:"Wie bitte?",ok:"vi bite",tr:"Efendim? / Anlamadım?",emo:"👂"},
+  {de:"Sprich bitte langsam.",ok:"şpriş bite langzaam",tr:"Lütfen yavaş konuş.",emo:"🐢"},
+  {de:"Wie sagt man das auf Deutsch?",ok:"vi zaakt man das auf doyç",tr:"Bu Almanca nasıl denir?",emo:"🗣️"},
+  {de:"Was bedeutet das?",ok:"vas bedoytet das",tr:"Bu ne demek?",emo:"❓"},
+  {de:"Ich lerne Deutsch.",ok:"iş lerne doyç",tr:"Almanca öğreniyorum.",emo:"📚"},
+  {de:"Ich spreche ein bisschen Deutsch.",ok:"iş şpreşe ayn bisşen doyç",tr:"Biraz Almanca konuşuyorum.",emo:"🙂"},
+  {de:"Wo wohnst du?",ok:"vo voonst du",tr:"Nerede oturuyorsun?",emo:"🏠"},
+  {de:"Ich wohne in Berlin.",ok:"iş voone in berliin",tr:"Berlin'de oturuyorum.",emo:"🏙️"},
+  {de:"Hast du Geschwister?",ok:"hast du geşvista",tr:"Kardeşin var mı?",emo:"👨‍👩‍👧"},
+  {de:"Ich habe einen Bruder.",ok:"iş haabe aynen bruda",tr:"Bir erkek kardeşim var.",emo:"👦"},
+  {de:"Was machst du gern?",ok:"vas mahst du gern",tr:"Ne yapmayı seversin?",emo:"🎨"},
+  {de:"Ich spiele gern Fußball.",ok:"iş şpiile gern fusbal",tr:"Futbol oynamayı severim.",emo:"⚽"},
+  {de:"Wie ist das Wetter heute?",ok:"vi ist das veta hoyte",tr:"Bugün hava nasıl?",emo:"🌤️"},
+  {de:"Es ist sonnig.",ok:"es ist zoniş",tr:"Hava güneşli.",emo:"☀️"},
+  {de:"Es regnet.",ok:"es reegnet",tr:"Yağmur yağıyor.",emo:"🌧️"},
+  {de:"Mir ist kalt.",ok:"mia ist kalt",tr:"Üşüyorum.",emo:"🥶"},
+  {de:"Mir ist warm.",ok:"mia ist varm",tr:"Sıcakladım.",emo:"🥵"},
+  {de:"Gute Besserung!",ok:"guute beserung",tr:"Geçmiş olsun!",emo:"🤗"},
+  {de:"Wo ist der Bahnhof?",ok:"vo ist dea baanhoof",tr:"Tren garı nerede?",emo:"🚉"},
+  {de:"Links oder rechts?",ok:"links oda rehts",tr:"Sola mı sağa mı?",emo:"↔️"},
+  {de:"Geh geradeaus.",ok:"gee geraadeaus",tr:"Düz git.",emo:"⬆️"},
+  {de:"Ich habe mich verlaufen.",ok:"iş haabe miş ferlaufen",tr:"Kayboldum.",emo:"🧭"},
+  {de:"Wie viel Uhr ist es?",ok:"vi fiil uua ist es",tr:"Saat kaç?",emo:"⏰"},
+  {de:"Es ist drei Uhr.",ok:"es ist dray uua",tr:"Saat üç.",emo:"🕒"},
+  {de:"Ich komme gleich.",ok:"iş kome glayh",tr:"Hemen geliyorum.",emo:"🏃"},
+  {de:"Warte auf mich!",ok:"varte auf miş",tr:"Beni bekle!",emo:"✋"},
+  {de:"Beeil dich!",ok:"beayl diş",tr:"Acele et!",emo:"⚡"},
+  {de:"Setz dich bitte.",ok:"zets diş bite",tr:"Lütfen otur.",emo:"🪑"},
+  {de:"Komm herein!",ok:"kom herayn",tr:"İçeri gel!",emo:"🚪"},
+  {de:"Viel Spaß!",ok:"fiil şpaas",tr:"İyi eğlenceler!",emo:"🎉"},
+  {de:"Viel Glück!",ok:"fiil glük",tr:"Bol şans!",emo:"🍀"},
+  {de:"Herzlichen Glückwunsch!",ok:"hertslişen glükvunş",tr:"Tebrikler!",emo:"🎂"},
+  {de:"Frohe Weihnachten!",ok:"froo-e vaynahten",tr:"Mutlu Noeller!",emo:"🎄"},
+  {de:"Ich habe eine Frage.",ok:"iş haabe ayne fraage",tr:"Bir sorum var.",emo:"🙋"},
+  {de:"Darf ich auf die Toilette?",ok:"darf iş auf di tualete",tr:"Tuvalete gidebilir miyim?",emo:"🚻"},
+  {de:"Ich bin fertig.",ok:"iş bin fertiş",tr:"Bitirdim / Hazırım.",emo:"✅"},
+  {de:"Das ist lecker!",ok:"das ist leka",tr:"Bu çok lezzetli!",emo:"😋"},
+  {de:"Ich habe dich lieb.",ok:"iş haabe diş liip",tr:"Seni seviyorum.",emo:"💕"},
+  {de:"Pass auf dich auf!",ok:"pas auf diş auf",tr:"Kendine iyi bak!",emo:"🤍"},
+  {de:"Bis bald!",ok:"bis balt",tr:"Yakında görüşürüz!",emo:"👋"},
+  {de:"Ich freue mich!",ok:"iş froye miş",tr:"Çok sevindim!",emo:"😃"},
+  {de:"Was ist los?",ok:"vas ist loos",tr:"Ne oldu?",emo:"🤔"},
+  {de:"Alles in Ordnung?",ok:"ales in ordnung",tr:"Her şey yolunda mı?",emo:"👌"},
+  {de:"Mir ist langweilig.",ok:"mia ist langvaylih",tr:"Canım sıkılıyor.",emo:"🥱"},
+  {de:"Ich habe Kopfschmerzen.",ok:"iş haabe kopfşmertsen",tr:"Başım ağrıyor.",emo:"🤕"},
+  {de:"Ich habe Bauchschmerzen.",ok:"iş haabe bauhşmertsen",tr:"Karnım ağrıyor.",emo:"🤢"},
+  {de:"Kannst du mir helfen?",ok:"kanst du mia helfen",tr:"Bana yardım edebilir misin?",emo:"🙋"},
+  {de:"Darf ich mitspielen?",ok:"darf iş mitşpiilen",tr:"Ben de oynayabilir miyim?",emo:"⚽"},
+  {de:"Ich habe meine Hausaufgaben vergessen.",ok:"iş haabe mayne hausaufgaaben fergesen",tr:"Ödevimi unuttum.",emo:"📚"},
+  {de:"Wann beginnt die Schule?",ok:"van begint di şuule",tr:"Okul ne zaman başlıyor?",emo:"🏫"},
+  {de:"Entschuldigung, ich bin zu spät.",ok:"entşuldigung, iş bin tsu şpeet",tr:"Özür dilerim, geç kaldım.",emo:"🙇"},
+  {de:"Ich gehe nach Hause.",ok:"iş gee-e naah hauze",tr:"Eve gidiyorum.",emo:"🏠"},
+  {de:"Wo ist mein Handy?",ok:"voo ist mayn hendi",tr:"Telefonum nerede?",emo:"📱"},
+  {de:"Ich kann das nicht finden.",ok:"iş kan das niht finden",tr:"Bunu bulamıyorum.",emo:"🔍"},
+  {de:"Das gefällt mir.",ok:"das gefelt mia",tr:"Bu hoşuma gidiyor.",emo:"😍"},
+  {de:"Das gefällt mir nicht.",ok:"das gefelt mia niht",tr:"Bu hoşuma gitmiyor.",emo:"🙁"},
+  {de:"Ich bin dran.",ok:"iş bin dran",tr:"Sıra bende.",emo:"☝️"},
+  {de:"Du bist dran.",ok:"du bist dran",tr:"Sıra sende.",emo:"👉"},
+  {de:"Was möchtest du trinken?",ok:"vas möhtest du trinken",tr:"Ne içmek istersin?",emo:"🥤"},
+  {de:"Ich möchte Wasser, bitte.",ok:"iş möhte vasa, bite",tr:"Su istiyorum, lütfen.",emo:"💧"},
+  {de:"Die Rechnung, bitte.",ok:"di rehnung, bite",tr:"Hesap, lütfen.",emo:"🧾"},
+  {de:"Kann ich mit Karte zahlen?",ok:"kan iş mit karte tsaalen",tr:"Kartla ödeyebilir miyim?",emo:"💳"},
+  {de:"Wo ist die Bushaltestelle?",ok:"voo ist di bushalteştele",tr:"Otobüs durağı nerede?",emo:"🚏"},
+  {de:"Wann kommt der Bus?",ok:"van komt dea bus",tr:"Otobüs ne zaman geliyor?",emo:"🚌"},
+  {de:"Ich habe heute Geburtstag.",ok:"iş haabe hoyte geburtstaak",tr:"Bugün doğum günüm.",emo:"🎂"},
+  {de:"Wann hast du Geburtstag?",ok:"van hast du geburtstaak",tr:"Doğum günün ne zaman?",emo:"🎈"},
+  {de:"Ich bin zwölf Jahre alt.",ok:"iş bin tsvölf yaare alt",tr:"On iki yaşındayım.",emo:"🔢"},
+  {de:"Was ist dein Lieblingsessen?",ok:"vas ist dayn liiblingsesen",tr:"En sevdiğin yemek ne?",emo:"🍽️"},
+  {de:"Mein Lieblingsessen ist Pizza.",ok:"mayn liiblingsesen ist pitsa",tr:"En sevdiğim yemek pizza.",emo:"🍕"},
+  {de:"Was ist deine Lieblingsfarbe?",ok:"vas ist dayne liiblingsfarbe",tr:"En sevdiğin renk ne?",emo:"🎨"},
+  {de:"Meine Lieblingsfarbe ist Blau.",ok:"mayne liiblingsfarbe ist blau",tr:"En sevdiğim renk mavi.",emo:"💙"},
+  {de:"Ich habe keine Zeit.",ok:"iş haabe kayne tsayt",tr:"Vaktim yok.",emo:"⏳"},
+  {de:"Hast du morgen Zeit?",ok:"hast du morgen tsayt",tr:"Yarın vaktin var mı?",emo:"📅"},
+  {de:"Wollen wir zusammen spielen?",ok:"volen viia tsuzamen şpiilen",tr:"Birlikte oynayalım mı?",emo:"🧸"},
+  {de:"Das ist eine gute Idee!",ok:"das ist ayne guute idee",tr:"Bu iyi bir fikir!",emo:"💡"},
+  {de:"Ich bin einverstanden.",ok:"iş bin aynferştanden",tr:"Kabul ediyorum.",emo:"🤝"},
+  {de:"Das stimmt.",ok:"das ştimt",tr:"Bu doğru.",emo:"✔️"},
+  {de:"Das stimmt nicht.",ok:"das ştimt niht",tr:"Bu doğru değil.",emo:"❌"},
+  {de:"Ich habe Angst.",ok:"iş haabe angst",tr:"Korkuyorum.",emo:"😨"},
+  {de:"Keine Angst!",ok:"kayne angst",tr:"Korkma!",emo:"🫂"},
+  {de:"Ich bin krank.",ok:"iş bin krank",tr:"Hastayım.",emo:"🤒"},
+  {de:"Ich muss zum Arzt.",ok:"iş mus tsum artst",tr:"Doktora gitmem lazım.",emo:"🩺"},
+  {de:"Ich bin gleich zurück.",ok:"iş bin glayh tsurük",tr:"Hemen dönüyorum.",emo:"↩️"},
+  {de:"Wie war dein Tag?",ok:"vi vaar dayn taak",tr:"Günün nasıl geçti?",emo:"🌇"},
+  {de:"Mein Tag war schön.",ok:"mayn taak vaar şöön",tr:"Günüm güzel geçti.",emo:"😊"},
+  {de:"Schlaf gut!",ok:"şlaaf guut",tr:"İyi uykular!",emo:"😴"},
+  {de:"Träum was Schönes!",ok:"troym vas şöönes",tr:"Güzel rüyalar!",emo:"🌙"},
+  {de:"Gut gemacht!",ok:"guut gemaht",tr:"Aferin, güzel yaptın!",emo:"👏"},
+  {de:"Das schaffst du!",ok:"das şafst du",tr:"Bunu başarırsın!",emo:"💪"},
+  {de:"Wie schreibt man das?",ok:"vi şraypt man das",tr:"Bu nasıl yazılır?",emo:"✍️"}
+];
+
+/* ---------- VERİ: Okuma (kısa metinler) ------------------------------ */
+const TEXTS = [
+  {title:"Mein Tag 🌅", lines:[
+    {de:"Ich stehe auf.",tr:"Kalkıyorum."},
+    {de:"Ich gehe in die Schule.",tr:"Okula gidiyorum."},
+    {de:"Ich lerne Deutsch.",tr:"Almanca öğreniyorum."},
+    {de:"Deutsch ist wichtig.",tr:"Almanca önemli."},
+    {de:"Dann komme ich nach Hause.",tr:"Sonra eve geliyorum."}
+  ]},
+  {title:"Zu Hause 🏠", lines:[
+    {de:"Ich habe einen Hund.",tr:"Bir köpeğim var."},
+    {de:"Der Hund ist groß.",tr:"Köpek büyük."},
+    {de:"Ich spiele mit dem Ball.",tr:"Topla oynuyorum."},
+    {de:"Ich trinke Wasser.",tr:"Su içiyorum."},
+    {de:"Ich bin glücklich.",tr:"Mutluyum."}
+  ]},
+  {title:"Meine Familie 👨‍👩‍👧", lines:[
+    {de:"Das ist meine Mutter.",tr:"Bu benim annem."},
+    {de:"Meine Mutter kocht Suppe.",tr:"Annem çorba pişiriyor."},
+    {de:"Mein Vater arbeitet viel.",tr:"Babam çok çalışıyor."},
+    {de:"Ich liebe meine Familie.",tr:"Ailemi seviyorum."}
+  ]},
+  {title:"In der Schule 🏫", lines:[
+    {de:"Ich lese ein Buch.",tr:"Bir kitap okuyorum."},
+    {de:"Ich schreibe einen Brief.",tr:"Bir mektup yazıyorum."},
+    {de:"Ich frage den Lehrer.",tr:"Öğretmene soruyorum."},
+    {de:"Ich verstehe die Frage.",tr:"Soruyu anlıyorum."},
+    {de:"Ich antworte richtig.",tr:"Doğru cevap veriyorum."}
+  ]},
+  {title:"Mein Wochenende 🎒", lines:[
+    {de:"Am Samstag stehe ich spät auf.",tr:"Cumartesi geç kalkıyorum."},
+    {de:"Ich frühstücke mit meiner Familie.",tr:"Ailemle kahvaltı yapıyorum."},
+    {de:"Dann gehe ich in den Park.",tr:"Sonra parka gidiyorum."},
+    {de:"Ich spiele dort mit meinen Freunden.",tr:"Orada arkadaşlarımla oynuyorum."},
+    {de:"Am Nachmittag mache ich Hausaufgaben.",tr:"Öğleden sonra ödev yapıyorum."},
+    {de:"Danach sehe ich ein bisschen fern.",tr:"Sonra biraz televizyon izliyorum."},
+    {de:"Am Abend essen wir zusammen.",tr:"Akşam birlikte yemek yiyoruz."},
+    {de:"Das Wochenende ist schön.",tr:"Hafta sonu güzel."}
+  ]},
+  {title:"Im Supermarkt 🛒", lines:[
+    {de:"Ich gehe mit meiner Mutter einkaufen.",tr:"Annemle alışverişe gidiyorum."},
+    {de:"Wir brauchen Brot und Milch.",tr:"Ekmek ve süte ihtiyacımız var."},
+    {de:"Ich nehme auch Käse und Obst.",tr:"Ben de peynir ve meyve alıyorum."},
+    {de:"Die Tomaten sind frisch.",tr:"Domatesler taze."},
+    {de:"Mama kauft Fleisch und Gemüse.",tr:"Annem et ve sebze alıyor."},
+    {de:"Ich möchte Schokolade.",tr:"Çikolata istiyorum."},
+    {de:"An der Kasse bezahlen wir.",tr:"Kasada ödeme yapıyoruz."},
+    {de:"Dann gehen wir nach Hause.",tr:"Sonra eve gidiyoruz."}
+  ]},
+  {title:"Mein bester Freund 🧑‍🤝‍🧑", lines:[
+    {de:"Mein bester Freund heißt Tim.",tr:"En iyi arkadaşımın adı Tim."},
+    {de:"Er ist zehn Jahre alt.",tr:"O on yaşında."},
+    {de:"Tim ist sehr nett und lustig.",tr:"Tim çok kibar ve komik."},
+    {de:"Wir gehen zusammen zur Schule.",tr:"Birlikte okula gidiyoruz."},
+    {de:"In der Pause spielen wir Fußball.",tr:"Teneffüste futbol oynuyoruz."},
+    {de:"Tim hilft mir bei den Hausaufgaben.",tr:"Tim ödevlerimde bana yardım ediyor."},
+    {de:"Am Wochenende fahren wir Fahrrad.",tr:"Hafta sonu bisiklete biniyoruz."},
+    {de:"Ich bin froh, dass wir Freunde sind.",tr:"Arkadaş olduğumuza seviniyorum."}
+  ]},
+  {title:"Beim Arzt 🩺", lines:[
+    {de:"Ich bin krank.",tr:"Hastayım."},
+    {de:"Ich habe Fieber und Halsschmerzen.",tr:"Ateşim var ve boğazım ağrıyor."},
+    {de:"Mama geht mit mir zum Arzt.",tr:"Annem benimle doktora gidiyor."},
+    {de:"Wir warten im Wartezimmer.",tr:"Bekleme odasında bekliyoruz."},
+    {de:"Der Arzt ist sehr nett.",tr:"Doktor çok nazik."},
+    {de:"Er sagt: „Mach bitte den Mund auf!“",tr:"Diyor ki: „Lütfen ağzını aç!“"},
+    {de:"Ich bekomme Medizin.",tr:"İlaç alıyorum."},
+    {de:"Nach drei Tagen bin ich wieder gesund.",tr:"Üç gün sonra yine iyileşiyorum."}
+  ]},
+  {title:"Mein Geburtstag 🎂", lines:[
+    {de:"Heute ist mein Geburtstag.",tr:"Bugün benim doğum günüm."},
+    {de:"Ich werde zwölf Jahre alt.",tr:"On iki yaşına giriyorum."},
+    {de:"Ich lade meine Freundinnen ein.",tr:"Kız arkadaşlarımı davet ediyorum."},
+    {de:"Mama backt einen großen Kuchen.",tr:"Annem büyük bir pasta yapıyor."},
+    {de:"Wir essen Kuchen und trinken Saft.",tr:"Pasta yiyip meyve suyu içiyoruz."},
+    {de:"Alle singen für mich.",tr:"Herkes benim için şarkı söylüyor."},
+    {de:"Ich bekomme viele Geschenke.",tr:"Bir sürü hediye alıyorum."},
+    {de:"Das ist ein toller Tag!",tr:"Bu harika bir gün!"}
+  ]},
+  {title:"Im Winter ❄️", lines:[
+    {de:"Es ist Winter.",tr:"Kış geldi."},
+    {de:"Draußen ist es sehr kalt.",tr:"Dışarısı çok soğuk."},
+    {de:"Es schneit seit gestern.",tr:"Dünden beri kar yağıyor."},
+    {de:"Ich ziehe meine Jacke, meine Mütze und meine Handschuhe an.",tr:"Montumu, beremi ve eldivenlerimi giyiyorum."},
+    {de:"Mit meinem Bruder baue ich einen Schneemann.",tr:"Erkek kardeşimle kardan adam yapıyorum."},
+    {de:"Danach trinken wir heiße Schokolade.",tr:"Sonra sıcak çikolata içiyoruz."},
+    {de:"Unsere Hände sind kalt, aber wir sind froh.",tr:"Ellerimiz soğuk ama mutluyuz."}
+  ]},
+  {title:"Im Zoo 🦒", lines:[
+    {de:"Am Sonntag gehen wir in den Zoo.",tr:"Pazar günü hayvanat bahçesine gidiyoruz."},
+    {de:"Zuerst sehen wir die Affen.",tr:"Önce maymunları görüyoruz."},
+    {de:"Die Affen klettern und spielen.",tr:"Maymunlar tırmanıyor ve oynuyor."},
+    {de:"Die Giraffe ist sehr groß.",tr:"Zürafa çok uzun."},
+    {de:"Der Löwe schläft in der Sonne.",tr:"Aslan güneşte uyuyor."},
+    {de:"Mein Lieblingstier ist der Elefant.",tr:"En sevdiğim hayvan fil."},
+    {de:"Wir essen ein Eis.",tr:"Dondurma yiyoruz."},
+    {de:"Am Abend sind wir müde, aber glücklich.",tr:"Akşam yorgunuz ama mutluyuz."}
+  ]},
+  {title:"Mein Zimmer 🛏️", lines:[
+    {de:"Das ist mein Zimmer.",tr:"Bu benim odam."},
+    {de:"Mein Zimmer ist klein, aber gemütlich.",tr:"Odam küçük ama rahat."},
+    {de:"Hier steht mein Bett.",tr:"Burada yatağım duruyor."},
+    {de:"Neben dem Bett ist ein Schrank.",tr:"Yatağın yanında bir dolap var."},
+    {de:"Auf dem Tisch liegen meine Bücher und Hefte.",tr:"Masanın üstünde kitaplarım ve defterlerim duruyor."},
+    {de:"An der Wand hängt ein Spiegel.",tr:"Duvarda bir ayna asılı."},
+    {de:"Am Wochenende räume ich mein Zimmer auf.",tr:"Hafta sonu odamı topluyorum."}
+  ]},
+  {title:"Beim Bäcker 🥐", lines:[
+    {de:"Am Morgen gehe ich zum Bäcker.",tr:"Sabah fırına gidiyorum."},
+    {de:"„Guten Morgen! Was möchtest du?“",tr:"„Günaydın! Ne istersin?“"},
+    {de:"„Ich möchte vier Brötchen, bitte.“",tr:"„Dört tane küçük ekmek istiyorum, lütfen.“"},
+    {de:"„Noch etwas?“",tr:"„Başka bir şey?“"},
+    {de:"„Ja, ein Stück Kuchen.“",tr:"„Evet, bir dilim pasta.“"},
+    {de:"„Das kostet fünf Euro.“",tr:"„Beş euro tutuyor.“"},
+    {de:"Ich bezahle und sage: „Danke, tschüss!“",tr:"Ödüyorum ve „Teşekkürler, hoşça kal!“ diyorum."}
+  ]}
+];
+
+/* =========================================================================
+ *  DURUM & KAYIT (localStorage)
+ * ======================================================================= */
+const LS_KEY = "almanca_v2";
+const DAILY_GOAL_MIN = 20;
+const state = load();
+
+function load(){
+  let s={};
+  try{ s = JSON.parse(localStorage.getItem(LS_KEY)||"{}"); }catch(_){}
+  s.time = s.time || {};        // { "2026-08-31": saniye }
+  s.learned = s.learned || {};  // { "verb:gehen": true }
+  s.theme = s.theme || "auto";
+  return s;
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(_){} }
+function todayKey(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function secToday(){ return state.time[todayKey()]||0; }
+function addLearned(id){ if(!state.learned[id]){ state.learned[id]=true; save(); } }
+function learnedCount(){ return Object.keys(state.learned).length; }
+
+/* ---- Süre takibi: sadece çalışırken sayar ---- */
+let studyActive=false, tick=null;
+function startStudy(){
+  if(studyActive) return; studyActive=true;
+  tick=setInterval(()=>{
+    if(document.hidden) return;
+    const k=todayKey(); state.time[k]=(state.time[k]||0)+1;
+    if(state.time[k]%5===0) save();      // her 5 sn kaydet
+    updateTimeUIifHome();
+  },1000);
+}
+function stopStudy(){ studyActive=false; if(tick){clearInterval(tick);tick=null;} save(); }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) save(); });
+
+/* =========================================================================
+ *  KONUŞMA (TTS) — Almanca dinle, tekrar et
+ * ======================================================================= */
+let deVoice=null;
+function pickVoice(){
+  const vs=window.speechSynthesis? speechSynthesis.getVoices():[];
+  deVoice = vs.find(v=>/de[-_]/i.test(v.lang)) || vs.find(v=>/german|deutsch/i.test(v.name)) || null;
+}
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text, slow){
+  if(!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="de-DE"; if(deVoice) u.voice=deVoice;
+    u.rate = slow?0.6:0.85; u.pitch=1.0;
+    speechSynthesis.speak(u);
+  }catch(_){}
+}
+
+/* =========================================================================
+ *  YARDIMCI
+ * ======================================================================= */
+const app=()=>document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function applyTheme(){
+  const r=document.documentElement;
+  if(state.theme==="light")r.setAttribute("data-theme","light");
+  else if(state.theme==="dark")r.setAttribute("data-theme","dark");
+  else r.removeAttribute("data-theme");
+}
+
+/* =========================================================================
+ *  EKRANLAR
+ * ======================================================================= */
+function updateTimeUIifHome(){
+  const ring=document.getElementById("ring"); if(!ring) return;
+  const m=Math.floor(secToday()/60), pct=Math.min(100,Math.round(secToday()/(DAILY_GOAL_MIN*60)*100));
+  ring.style.setProperty("--p",pct);
+  const lbl=document.getElementById("ringlbl"); if(lbl) lbl.textContent=m+" dk";
+  const goaltxt=document.getElementById("goaltxt");
+  if(goaltxt) goaltxt.innerHTML = m>=DAILY_GOAL_MIN
+    ? "🎉 Bugünkü hedef tamam! ("+m+"/"+DAILY_GOAL_MIN+" dk)"
+    : "Bugün: <b>"+m+"</b> / "+DAILY_GOAL_MIN+" dk çalıştın";
+}
+
+function Home(){
+  stopStudy();
+  const days=[]; const now=new Date();
+  for(let i=6;i>=0;i--){ const d=new Date(now); d.setDate(now.getDate()-i);
+    const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    days.push({k, sec:state.time[k]||0, lbl:["Pz","Pt","Sa","Ça","Pe","Cu","Ct"][d.getDay()], today:i===0}); }
+  const maxSec=Math.max(DAILY_GOAL_MIN*60, ...days.map(d=>d.sec));
+  const m=Math.floor(secToday()/60), pct=Math.min(100,Math.round(secToday()/(DAILY_GOAL_MIN*60)*100));
+
+  app().innerHTML = `
+    <div class="top">
+      <div class="logo">🇩🇪</div>
+      <div><h1>Almanca Macera</h1><p class="muted">Türk çocukları için Almanca 🚀</p></div>
+    </div>
+
+    <div class="timecard">
+      <div class="ring" id="ring" style="--p:${pct}"><span id="ringlbl">${m} dk</span></div>
+      <div class="info">
+        <div id="goaltxt">${m>=DAILY_GOAL_MIN?`🎉 Bugünkü hedef tamam! (${m}/${DAILY_GOAL_MIN} dk)`:`Bugün: <b>${m}</b> / ${DAILY_GOAL_MIN} dk çalıştın`}</div>
+        <div class="week">
+          ${days.map(d=>`<div class="d">
+            <div class="bar ${d.today?'today':''}"><i style="height:${Math.round(d.sec/maxSec*100)}%"></i></div>
+            ${d.lbl}
+          </div>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Öğren & Tekrar Et</div>
+    <div class="menu">
+      <button class="mbtn" onclick="LearnDeck('verb')"><span class="emo">🏃</span><span class="name">Fiiller</span><span class="sub">${VERBS.length} fiil · cümle + çekim</span></button>
+      <button class="mbtn" onclick="LearnDeck('adj')"><span class="emo">🌈</span><span class="name">Sıfatlar</span><span class="sub">${ADJ.length} sıfat · cümle</span></button>
+      <button class="mbtn" onclick="Satze()"><span class="emo">💬</span><span class="name">Günlük Cümleler</span><span class="sub">sık kullanılan kısa cümleler</span></button>
+      <button class="mbtn" onclick="Artikel()"><span class="emo">🔵🔴🟢</span><span class="name">der · die · das</span><span class="sub">Artikel oyunu (renkli)</span></button>
+      <button class="mbtn" onclick="Reading()"><span class="emo">📖</span><span class="name">Okuma</span><span class="sub">Kısa metinler</span></button>
+    </div>
+
+    <div style="margin-top:16px" class="menu">
+      <div class="mbtn wide" style="cursor:default;flex-direction:row;align-items:center;gap:12px">
+        <span class="emo">🏅</span>
+        <div><div class="name">${learnedCount()} kelime öğrenildi</div><div class="sub">Her gün biraz → çok kelime!</div></div>
+      </div>
+    </div>
+
+    <div class="toolbar" style="margin-top:14px">
+      <button class="chip" onclick="cycleTheme()">🎨 Tema</button>
+    </div>
+  `;
+}
+
+function cycleTheme(){ state.theme = state.theme==="auto"?"light":state.theme==="light"?"dark":"auto"; save(); applyTheme(); }
+
+/* ---------- LERN-DECK: Fiiller / Sıfatlar ---------------------------- */
+let deck=[], di=0, deckKind="verb";
+function LearnDeck(kind){
+  deckKind=kind; deck=shuffle(kind==="verb"?VERBS:ADJ).slice(0,10); di=0;
+  startStudy(); LearnCard();
+}
+function LearnCard(){
+  if(di>=deck.length){ return DeckQuiz(); }
+  const it=deck[di];
+  const dots=deck.map((_,i)=>`<i class="${i<=di?'on':''}"></i>`).join("");
+  const conj = deckKind==="verb"
+    ? `<div class="conj"><span>ich ${esc(it.c.ich)}</span><span>du ${esc(it.c.du)}</span><span>er/sie/es ${esc(it.c.er)}</span><span>wir ${esc(it.c.wir)}</span><span>ihr ${esc(it.c.ihr)}</span><span>sie/Sie ${esc(it.c.sie)}</span></div>` : "";
+  app().innerHTML=`
+    <button class="back" onclick="Home()">← Ana sayfa</button>
+    <div class="progress-dots">${dots}</div>
+    <div class="learncard">
+      <div class="emo">${it.emo||"📘"}</div>
+      <div class="de">${esc(it.de)}</div>
+      <div class="oku">okunuşu: ${esc(it.ok)}</div>
+      <div class="tr">${esc(it.tr)}</div>
+      <div class="sentbox">
+        <div class="sde">🇩🇪 ${esc(it.sd)}</div>
+        <div class="soku">🗣️ ${esc(it.so)}</div>
+        <div class="str">🇹🇷 ${esc(it.st)}</div>
+      </div>
+      ${conj}
+      <div class="speakrow">
+        <button class="speak big" title="Kelimeyi dinle" onclick="speak('${esc(it.de)}')">🔊</button>
+        <button class="speak" onclick="speak('${esc(it.sd)}')">🔊 Cümle</button>
+        <button class="speak" onclick="speak('${esc(it.sd)}',true)">🐢 Yavaş</button>
+      </div>
+    </div>
+    <button class="btn primary" onclick="nextCard()">Öğrendim, devam ✓</button>
+  `;
+  // otomatik dinle + tekrar et hatırlatması
+  speak(it.de);
+  addLearned(deckKind+":"+it.de);
+}
+function nextCard(){ di++; LearnCard(); }
+
+/* ---------- DECK-QUIZ (öğrenileni test et) --------------------------- */
+let qz=[], qi=0, qright=0;
+function DeckQuiz(){
+  const pool=deck.slice();
+  qz=shuffle(pool).slice(0,Math.min(5,pool.length)); qi=0; qright=0;
+  QuizStep();
+}
+function QuizStep(){
+  if(qi>=qz.length){ return Done(qright,qz.length); }
+  const it=qz[qi];
+  const others=shuffle((deckKind==="verb"?VERBS:ADJ).filter(x=>x.de!==it.de)).slice(0,3);
+  const askDe = Math.random()<0.5;
+  const opts=shuffle([it,...others]);
+  const pct=Math.round(qi/qz.length*100);
+  app().innerHTML=`
+    <div class="qhead">
+      <button class="back" onclick="Home()">← Çık</button>
+      <div class="qbar"><i style="width:${pct}%"></i></div>
+      <div class="muted" style="font-weight:800">${qi+1}/${qz.length}</div>
+    </div>
+    <div class="qcard">
+      <div class="qkind">${askDe?"Bu ne demek?":"Almancası ne?"}</div>
+      <div class="qword ${askDe?'':'sm'}">${esc(askDe?it.de:it.tr)}</div>
+      ${askDe?`<button class="speak" onclick="speak('${esc(it.de)}')">🔊 Dinle</button>`:""}
+    </div>
+    <div class="options" id="opts">
+      ${opts.map(o=>`<button class="opt" onclick="pick(this,'${esc((askDe?o.tr:o.de))}','${esc((askDe?it.tr:it.de))}','${esc(it.de)}')">${esc(askDe?o.tr:o.de)}</button>`).join("")}
+    </div>
+    <div class="toast" id="toast"></div>
+  `;
+}
+function pick(btn,chosen,correct,deWord){
+  const opts=document.getElementById("opts"); [...opts.children].forEach(b=>b.disabled=true);
+  const t=document.getElementById("toast");
+  if(chosen===correct){ btn.classList.add("correct"); qright++; t.textContent="Doğru! 🎉"; t.className="toast good"; speak(deWord); }
+  else{ btn.classList.add("wrong"); t.textContent="Doğru cevap: "+correct; t.className="toast bad";
+    [...opts.children].forEach(b=>{ if(b.textContent===correct)b.classList.add("correct"); }); }
+  setTimeout(()=>{ qi++; QuizStep(); }, chosen===correct?800:1600);
+}
+
+/* ---------- Günlük Cümleler: ERST lernen (hören+tekrar), DANN Quiz --- */
+let SD2=null;
+function Satze(){ startStudy(); SD2={ list: shuffle(SATZE).slice(0,10), i:0 }; SatzCard(); }
+function SatzCard(){
+  if(SD2.i >= SD2.list.length) return SatzQuiz();
+  const it=SD2.list[SD2.i];
+  const dots=SD2.list.map((_,i)=>`<i class="${i<=SD2.i?'on':''}"></i>`).join("");
+  app().innerHTML=`
+    <button class="back" onclick="Home()">← Ana sayfa</button>
+    <div class="progress-dots">${dots}</div>
+    <div class="learncard">
+      <div class="emo">${it.emo||"💬"}</div>
+      <div class="de" style="font-size:24px">${esc(it.de)}</div>
+      <div class="oku">okunuşu: ${esc(it.ok)}</div>
+      <div class="tr">${esc(it.tr)}</div>
+      <div class="speakrow">
+        <button class="speak big" title="Dinle" onclick="speak('${esc(it.de)}')">🔊</button>
+        <button class="speak" onclick="speak('${esc(it.de)}',true)">🐢 Yavaş</button>
+      </div>
+    </div>
+    <button class="btn primary" onclick="satzNext()">Öğrendim, devam ✓</button>
+  `;
+  speak(it.de); addLearned("satz:"+it.de); window.scrollTo(0,0);
+}
+function satzNext(){ SD2.i++; SatzCard(); }
+
+let SQ=null;
+function SatzQuiz(){ SQ={ list: shuffle(SD2.list).slice(0, Math.min(6, SD2.list.length)), i:0, right:0 }; SQ.total=SQ.list.length; SatzQ(); }
+function SatzQ(){
+  if(SQ.i >= SQ.total) return Done(SQ.right, SQ.total);
+  const it=SQ.list[SQ.i];
+  const others=shuffle(SATZE.filter(x=>x.de!==it.de)).slice(0,3);
+  const opts=shuffle([it, ...others]);
+  const pct=Math.round(SQ.i/SQ.total*100);
+  app().innerHTML=`
+    <div class="qhead"><button class="back" onclick="Home()">← Çık</button>
+      <div class="qbar"><i style="width:${pct}%"></i></div>
+      <div class="muted" style="font-weight:800">${SQ.i+1}/${SQ.total}</div></div>
+    <div class="qcard">
+      <div class="qkind">Ne demek?</div>
+      <div class="qword" style="font-size:22px">${esc(it.de)}</div>
+      <button class="speak" onclick="speak('${esc(it.de)}')">🔊 Dinle</button>
+    </div>
+    <div class="options" id="opts">
+      ${opts.map(o=>`<button class="opt" onclick="pickSatz(this,${o.de===it.de?1:0})">${esc(o.tr)}</button>`).join("")}
+    </div>
+    <div class="toast" id="toast"></div>
+  `;
+  window.scrollTo(0,0);
+}
+function pickSatz(btn, isCorrect){
+  const it=SQ.list[SQ.i];
+  const opts=document.getElementById("opts"); [...opts.children].forEach(b=>b.disabled=true);
+  const t=document.getElementById("toast");
+  if(isCorrect){ btn.classList.add("correct"); SQ.right++; t.textContent="Doğru! 🎉"; t.className="toast good"; speak(it.de); }
+  else{ btn.classList.add("wrong"); t.textContent="Doğru: "+it.tr; t.className="toast bad";
+    [...opts.children].forEach(b=>{ if(b.textContent===it.tr)b.classList.add("correct"); }); }
+  setTimeout(()=>{ SQ.i++; SatzQ(); }, isCorrect?900:1700);
+}
+
+/* ---------- der/die/das: ERST lernen (Wort + Artikel), DANN Quiz ----- */
+let AD=null; // Lern-Deck
+function Artikel(){
+  startStudy();
+  AD={ list: shuffle(NOUNS).slice(0, 10), i: 0 };
+  ArtikelCard();
+}
+function ArtikelCard(){
+  if(AD.i >= AD.list.length) return ArtikelQuiz();
+  const it=AD.list[AD.i];
+  const cls = it.art==="der" ? "a-der" : it.art==="die" ? "a-die" : "a-das";
+  const dots=AD.list.map((_,i)=>`<i class="${i<=AD.i?'on':''}"></i>`).join("");
+  app().innerHTML=`
+    <button class="back" onclick="Home()">← Ana sayfa</button>
+    <div class="artlegend"><span class="a-der">der = mavi</span><span class="a-die">die = kırmızı</span><span class="a-das">das = yeşil</span></div>
+    <div class="progress-dots">${dots}</div>
+    <div class="learncard">
+      <div class="emo">${it.emo||"📘"}</div>
+      <div class="de"><span class="${cls}" style="padding:2px 12px;border-radius:12px">${it.art}</span> ${esc(it.w)}</div>
+      <div class="tr">${esc(it.tr)}</div>
+      <div class="speakrow">
+        <button class="speak big" title="Dinle" onclick="speak('${it.art} ${esc(it.w)}')">🔊</button>
+        <button class="speak" onclick="speak('${it.art} ${esc(it.w)}',true)">🐢 Yavaş</button>
+      </div>
+    </div>
+    <button class="btn primary" onclick="artikelNext()">Öğrendim, devam ✓</button>
+  `;
+  speak(it.art+" "+it.w);            // Artikel + Wort zusammen hören
+  addLearned("artlearn:"+it.w);
+  window.scrollTo(0,0);
+}
+function artikelNext(){ AD.i++; ArtikelCard(); }
+
+let AQ=null; // Quiz über die gerade gelernten Wörter
+function ArtikelQuiz(){ AQ={ list: shuffle(AD.list), i:0, right:0, total:AD.list.length }; ArtikelQ(); }
+function ArtikelQ(){
+  if(AQ.i >= AQ.total) return Done(AQ.right, AQ.total);
+  const it=AQ.list[AQ.i], pct=Math.round(AQ.i/AQ.total*100);
+  app().innerHTML=`
+    <div class="qhead"><button class="back" onclick="Home()">← Çık</button>
+      <div class="qbar"><i style="width:${pct}%"></i></div>
+      <div class="muted" style="font-weight:800">${AQ.i+1}/${AQ.total}</div></div>
+    <div class="artlegend"><span class="a-der">der</span><span class="a-die">die</span><span class="a-das">das</span></div>
+    <div class="qcard">
+      <div class="qkind">Hangi artikel?</div>
+      <div style="font-size:44px">${it.emo}</div>
+      <div class="qword">____ ${esc(it.w)}</div>
+      <div class="muted">${esc(it.tr)}</div>
+    </div>
+    <div class="options" id="opts">
+      ${["der","die","das"].map(o=>`<button class="opt a-${o}" onclick="pickArt(this,'${o}','${it.art}','${esc(it.w)}')">${o}</button>`).join("")}
+    </div>
+    <div class="toast" id="toast"></div>
+  `;
+  window.scrollTo(0,0);
+}
+function pickArt(btn,chosen,correct,word){
+  const opts=document.getElementById("opts"); [...opts.children].forEach(b=>b.disabled=true);
+  const t=document.getElementById("toast");
+  if(chosen===correct){ btn.classList.add("correct"); AQ.right++; t.innerHTML="Doğru! → <b>"+correct+" "+word+"</b>"; t.className="toast good"; speak(correct+" "+word); addLearned("art:"+word); }
+  else{ btn.classList.add("wrong"); t.innerHTML="Doğru: <b>"+correct+" "+word+"</b>"; t.className="toast bad";
+    [...opts.children].forEach(b=>{ if(b.textContent===correct)b.classList.add("correct"); }); }
+  setTimeout(()=>{ AQ.i++; ArtikelQ(); }, chosen===correct?1000:1800);
+}
+
+/* ---------- OKUMA (Leseübung) --------------------------------------- */
+function Reading(){
+  startStudy();
+  app().innerHTML=`
+    <button class="back" onclick="Home()">← Ana sayfa</button>
+    <div class="section-label">Okuma — bir metin seç</div>
+    <div class="menu">
+      ${TEXTS.map((t,i)=>`<button class="mbtn wide" onclick="ReadText(${i})"><span class="name">${esc(t.title)}</span><span class="sub">${t.lines.length} cümle · dokun & dinle</span></button>`).join("")}
+    </div>
+  `;
+}
+function ReadText(i){
+  const t=TEXTS[i];
+  app().innerHTML=`
+    <button class="back" onclick="Reading()">← Metinler</button>
+    <h2 style="margin:6px 2px 10px">${esc(t.title)}</h2>
+    <div class="muted" style="margin:0 2px 10px">Her cümleye dokun → dinle ve yüksek sesle tekrar et 🎤</div>
+    <div class="readtext">
+      ${t.lines.map(l=>`<span class="s" onclick="speak('${esc(l.de)}')">${esc(l.de)}<span class="tr">${esc(l.tr)}</span></span>`).join("")}
+    </div>
+    <div class="row2">
+      <button class="btn ghost" onclick="readAll(${i})">🔊 Hepsini dinle</button>
+      <button class="btn green" onclick="Done(t_done(${i}),${t.lines.length})">Okudum ✓</button>
+    </div>
+  `;
+}
+function t_done(i){ addLearned("read:"+i); return TEXTS[i].lines.length; }
+let readTimer=null;
+function readAll(i){
+  const lines=TEXTS[i].lines; let k=0;
+  if(readTimer) clearInterval(readTimer);
+  const step=()=>{ if(k>=lines.length){clearInterval(readTimer);return;} speak(lines[k].de); k++; };
+  step(); readTimer=setInterval(step, 2600);
+}
+
+/* ---------- BİTİŞ ekranı -------------------------------------------- */
+function Done(right,total){
+  stopStudy();
+  const m=Math.floor(secToday()/60);
+  app().innerHTML=`
+    <div class="celebrate">
+      <div class="big">${right>=Math.ceil(total*0.6)?"🎉":"💪"}</div>
+      <h2>Aferin!</h2>
+      <p class="muted">${total?("Doğru: <b>"+right+"/"+total+"</b><br>"):""}Bugün toplam <b>${m}</b> dakika çalıştın.</p>
+    </div>
+    <button class="btn primary" onclick="Home()">Ana sayfa</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" onclick="Home()">Devam et</button>
+  `;
+  if(right>=Math.ceil((total||1)*0.6)) speak("Sehr gut!");
+}
+
+/* ---------- BAŞLAT -------------------------------------------------- */
+applyTheme();
+Home();
+window.addEventListener("beforeunload", save);
+</script>
+</body>
+</html>
